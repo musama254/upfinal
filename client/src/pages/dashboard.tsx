@@ -80,7 +80,12 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col h-screen bg-background">
       <header className="sticky top-0 z-50 flex items-center justify-between px-4 h-14 border-b bg-background">
-        <h1 className="text-lg font-semibold">Dashboard Builder</h1>
+        <div className="flex items-center gap-4">
+          <a href="/" className="text-lg font-semibold hover-elevate active-elevate-2 px-2 py-1 rounded-md">
+            ← Home
+          </a>
+          <h1 className="text-lg font-semibold">Dashboard Builder</h1>
+        </div>
         <SaveLoadDashboard
           widgets={widgets}
           dataSources={dataSources}
