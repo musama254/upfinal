@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ArrowLeft, Gauge, Brain, Wind, Shield } from "lucide-react";
+import wellnessImage from "@assets/generated_images/mental_wellness_meditation_space.png";
 
 export default function TipsAnxiety() {
   const techniques = [
@@ -45,6 +46,13 @@ export default function TipsAnxiety() {
           </div>
         </div>
       </nav>
+
+      {/* Hero Image */}
+      <section className="px-4 sm:px-6 lg:px-8 py-0">
+        <div className="max-w-6xl mx-auto">
+          <img src={wellnessImage} alt="Mental wellness meditation" className="w-full h-auto rounded-lg shadow-md" />
+        </div>
+      </section>
 
       <section className="px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-4xl mx-auto text-center">
