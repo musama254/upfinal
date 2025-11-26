@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ArrowLeft, AlertCircle, Zap, TrendingUp, Shield } from "lucide-react";
+import triumphImage from "@assets/generated_images/overcoming_struggles_triumph.png";
 
 export default function RealStruggle() {
   const challenges = [
@@ -55,6 +56,13 @@ export default function RealStruggle() {
           </div>
         </div>
       </nav>
+
+      {/* Hero Image */}
+      <section className="px-4 sm:px-6 lg:px-8 py-0">
+        <div className="max-w-6xl mx-auto">
+          <img src={triumphImage} alt="Overcoming struggles" className="w-full h-auto rounded-lg shadow-md" />
+        </div>
+      </section>
 
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 py-20">

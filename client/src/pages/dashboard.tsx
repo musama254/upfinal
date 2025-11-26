@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import dashboardHeroImage from "@assets/generated_images/dashboard_data_visualization_hero.png";
 import { BottomNav } from "@/components/bottom-nav";
 import { WidgetCard } from "@/components/widget-card";
 import { WidgetBuilderSheet } from "@/components/widget-builder-sheet";
@@ -98,9 +99,7 @@ export default function Dashboard() {
           <div className="p-4">
             {widgets.length === 0 ? (
               <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-                <div className="w-24 h-24 rounded-full bg-muted/50 flex items-center justify-center mb-4">
-                  <Plus className="w-12 h-12 text-muted-foreground" />
-                </div>
+                <img src={dashboardHeroImage} alt="Dashboard visualization" className="w-full max-w-2xl h-auto rounded-lg shadow-md mb-8" />
                 <h2 className="text-xl font-semibold mb-2">No widgets yet</h2>
                 <p className="text-muted-foreground mb-6 max-w-sm">
                   Tap the + button below to add your first widget and start building your dashboard

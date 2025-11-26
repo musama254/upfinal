@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ArrowLeft, Heart, Users, MessageCircle, Gift, Lightbulb, Handshake } from "lucide-react";
+import communityImage from "@assets/generated_images/community_lifting_together.png";
 
 export default function LiftOthers() {
   const actions = [
@@ -71,6 +72,13 @@ export default function LiftOthers() {
           </div>
         </div>
       </nav>
+
+      {/* Hero Image */}
+      <section className="px-4 sm:px-6 lg:px-8 py-0">
+        <div className="max-w-6xl mx-auto">
+          <img src={communityImage} alt="Community lifting together" className="w-full h-auto rounded-lg shadow-md" />
+        </div>
+      </section>
 
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 py-20">

@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Mail, MessageSquare, Phone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import teamImage from "@assets/generated_images/diverse_team_collaboration.png";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -80,6 +81,13 @@ export default function Contact() {
           </div>
         </div>
       </nav>
+
+      {/* Hero Image */}
+      <section className="px-4 sm:px-6 lg:px-8 py-0">
+        <div className="max-w-6xl mx-auto">
+          <img src={teamImage} alt="Diverse team collaboration" className="w-full h-auto rounded-lg shadow-md" />
+        </div>
+      </section>
 
       {/* Hero */}
       <section className="px-4 sm:px-6 lg:px-8 py-20">
