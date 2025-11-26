@@ -5,12 +5,18 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
+import LiftOthers from "@/pages/lift-others";
+import RealStruggle from "@/pages/real-struggle";
+import Contact from "@/pages/contact";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/lift-others" component={LiftOthers} />
+      <Route path="/real-struggle" component={RealStruggle} />
+      <Route path="/contact" component={Contact} />
     </Switch>
   );
 }

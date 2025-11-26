@@ -152,6 +152,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Navigation Section */}
+      <section className="px-4 sm:px-6 lg:px-8 py-20 bg-muted/50">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-3xl font-bold text-center mb-16">Learn More</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Link href="/lift-others">
+              <Card className="hover-elevate active-elevate-2 cursor-pointer h-full" data-testid="card-lift-others">
+                <CardHeader>
+                  <h4 className="text-xl font-semibold">Lift Others</h4>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Discover practical ways to support and elevate those around you.
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/real-struggle">
+              <Card className="hover-elevate active-elevate-2 cursor-pointer h-full" data-testid="card-real-struggle">
+                <CardHeader>
+                  <h4 className="text-xl font-semibold">Real Struggle</h4>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Understand the real challenges of growth and how to overcome them.
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link href="/contact">
+              <Card className="hover-elevate active-elevate-2 cursor-pointer h-full" data-testid="card-contact">
+                <CardHeader>
+                  <h4 className="text-xl font-semibold">Contact Us</h4>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">
+                    Join our community and share your story with us.
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="border-t px-4 sm:px-6 lg:px-8 py-12 bg-muted/30">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground text-sm">
