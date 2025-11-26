@@ -53,7 +53,10 @@ export default function LiftOthers() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background" style={{
+      "--primary": "hsl(142, 76%, 36%)",
+      "--muted": "hsl(142, 76%, 95%)",
+    } as React.CSSProperties}>
       {/* Header */}
       <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
