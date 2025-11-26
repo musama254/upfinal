@@ -8,6 +8,11 @@ import Dashboard from "@/pages/dashboard";
 import LiftOthers from "@/pages/lift-others";
 import RealStruggle from "@/pages/real-struggle";
 import Contact from "@/pages/contact";
+import Tips from "@/pages/tips";
+import TipsDepression from "@/pages/tips-depression";
+import TipsAnxiety from "@/pages/tips-anxiety";
+import TipsChronicMental from "@/pages/tips-chronic";
+import TipsSystemicChallenges from "@/pages/tips-systemic";
 
 function Router() {
   return (
@@ -17,6 +22,11 @@ function Router() {
       <Route path="/lift-others" component={LiftOthers} />
       <Route path="/real-struggle" component={RealStruggle} />
       <Route path="/contact" component={Contact} />
+      <Route path="/tips" component={Tips} />
+      <Route path="/tips-depression" component={TipsDepression} />
+      <Route path="/tips-anxiety" component={TipsAnxiety} />
+      <Route path="/tips-chronic" component={TipsChronicMental} />
+      <Route path="/tips-systemic" component={TipsSystemicChallenges} />
     </Switch>
   );
 }

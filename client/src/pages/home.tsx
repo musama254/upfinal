@@ -199,6 +199,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Tips CTA */}
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-primary/5">
+        <div className="max-w-2xl mx-auto text-center">
+          <h3 className="text-3xl font-bold mb-4">Mental Health Tips & Guidance</h3>
+          <p className="text-muted-foreground mb-6">
+            Practical support for depression, anxiety, chronic conditions, and systemic challenges.
+          </p>
+          <Link href="/tips">
+            <Button size="lg" variant="outline" className="min-h-12 gap-2" data-testid="button-tips">
+              Read Our Guides
+              <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="border-t px-4 sm:px-6 lg:px-8 py-12 bg-muted/30">
         <div className="max-w-6xl mx-auto text-center text-muted-foreground text-sm">
