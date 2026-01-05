@@ -57,9 +57,9 @@ export default function StartBuilding() {
           </div>
           
           <div className="mt-16 text-center">
-            <Link href="/dashboard">
-              <Button size="lg" className="min-h-12" data-testid="button-continue-to-builder">
-                Continue to Dashboard Builder
+            <Link href="/">
+              <Button size="lg" className="min-h-12" data-testid="button-back-to-home">
+                Back to Home
               </Button>
             </Link>
           </div>
