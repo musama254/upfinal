@@ -7,16 +7,31 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 
+const MOTIVATION_MESSAGES = [
+  "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory.",
+  "YOU ARE A FORCE OF NATURE! Nothing can stop your growth. Keep pushing forward with relentless passion!",
+  "THE WORLD NEEDS YOUR UNIQUE LIGHT! Every challenge you face is just fuel for your eventual triumph.",
+  "YOU HAVE THE STRENGTH OF A THOUSAND SUNS! Your discipline is building a future beyond your wildest dreams.",
+  "YOUR PROGRESS IS INSPIRING! The effort you put in today is the success you celebrate tomorrow.",
+  "BREAK ALL LIMITS! You were born to achieve greatness, and you are well on your way there right now!",
+  "STAY FOCUSED, STAY HUNGRY! Your journey is unique and your destination is absolute victory."
+];
+
 export default function Progress() {
   const [showInput, setShowInput] = useState(false);
   const [improvement, setImprovement] = useState("");
+  const [messageIndex, setMessageIndex] = useState(0);
   const { toast } = useToast();
 
   const handlePress = () => {
     setShowInput(true);
+    const nextIndex = (messageIndex + 1) % MOTIVATION_MESSAGES.length;
+    setMessageIndex(nextIndex);
+
     toast({
       title: "🔥 UNSTOPPABLE!",
-      description: "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory. Keep that fire burning!",
+      description: MOTIVATION_MESSAGES[messageIndex],
+      duration: 5000,
       className: "bg-primary text-primary-foreground border-none font-black text-lg p-6 shadow-2xl animate-in zoom-in-95 duration-300",
     });
   };
