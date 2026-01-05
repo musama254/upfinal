@@ -50,17 +50,6 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <h1 className="text-2xl font-bold tracking-tight text-primary">MotivateHub</h1>
-            <div className="flex items-center gap-4">
-              <Link href="/tips">
-                <Button variant="ghost" className="text-sm font-medium">Guides</Button>
-              </Link>
-              <Link href="/start-building">
-                <Button variant="default" className="gap-2 shadow-sm">
-                  Start Building
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            </div>
           </div>
         </div>
       </nav>
