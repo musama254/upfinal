@@ -13,8 +13,8 @@ import TipsAnxiety from "@/pages/tips-anxiety";
 import TipsChronicMental from "@/pages/tips-chronic";
 import TipsSystemicChallenges from "@/pages/tips-systemic";
 import StartBuilding from "@/pages/start-building";
-
 import Progress from "@/pages/progress";
+import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
@@ -30,6 +30,7 @@ function Router() {
       <Route path="/tips-chronic" component={TipsChronicMental} />
       <Route path="/tips-systemic" component={TipsSystemicChallenges} />
       <Route path="/start-building" component={StartBuilding} />
+      <Route component={NotFound} />
     </Switch>
   );
 }
