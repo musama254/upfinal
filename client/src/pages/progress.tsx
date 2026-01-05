@@ -105,7 +105,30 @@ export default function Progress() {
                     <Button 
                       variant="outline" 
                       onClick={() => {
-                        toast({ description: "Thank you for sharing your commitment to growth!" });
+                        const words = improvement.trim().split(/\s+/).filter(w => w.length > 0);
+                        const itemsCount = words.length >= 7 ? 7 : (words.length >= 5 ? 5 : (words.length >= 3 ? 3 : (words.length >= 2 ? 2 : (words.length >= 1 ? 1 : 0))));
+                        
+                        let rating = "";
+                        let message = "Thank you for sharing your commitment to growth!";
+                        
+                        if (itemsCount >= 7) {
+                          rating = "5/5 Stars ⭐⭐⭐⭐⭐";
+                        } else if (itemsCount >= 5) {
+                          rating = "4/5 Stars ⭐⭐⭐⭐";
+                        } else if (itemsCount >= 3) {
+                          rating = "3/7 Stars ⭐⭐⭐";
+                        } else if (itemsCount >= 2) {
+                          rating = "2/7 Stars ⭐⭐";
+                          message = "Believe in yourself! You have so much potential to grow and improve even more. Keep going!";
+                        } else if (itemsCount >= 1) {
+                          rating = "1/5 Stars ⭐";
+                          message = "Believe in yourself! You have so much potential to grow and improve even more. Keep going!";
+                        }
+
+                        toast({ 
+                          title: rating,
+                          description: message 
+                        });
                         setShowInput(false);
                         setImprovement("");
                       }}
