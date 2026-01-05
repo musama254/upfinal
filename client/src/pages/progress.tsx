@@ -15,8 +15,9 @@ export default function Progress() {
   const handlePress = () => {
     setShowInput(true);
     toast({
-      title: "You are capable of greatness!",
-      description: "Remember: The journey of a thousand miles begins with a single step. Your commitment to growth is your greatest strength.",
+      title: "🔥 UNSTOPPABLE!",
+      description: "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory. Keep that fire burning!",
+      className: "bg-primary text-primary-foreground border-none font-black text-lg p-6 shadow-2xl animate-in zoom-in-95 duration-300",
     });
   };
 
