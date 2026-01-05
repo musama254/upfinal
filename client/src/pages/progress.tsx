@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
+import { apiRequest } from "@/lib/queryClient";
 
 const MOTIVATION_MESSAGES = [
   "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory.",
@@ -21,6 +22,7 @@ export default function Progress() {
   const [showInput, setShowInput] = useState(false);
   const [improvement, setImprovement] = useState("");
   const [messageIndex, setMessageIndex] = useState(0);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const { toast } = useToast();
 
   const handlePress = () => {
@@ -34,6 +36,32 @@ export default function Progress() {
       duration: 5000,
       className: "bg-primary text-primary-foreground border-none font-black text-lg p-6 shadow-2xl animate-in zoom-in-95 duration-300",
     });
+  };
+
+  const handleSaveReflection = async () => {
+    if (!improvement.trim()) return;
+    
+    setIsAnalyzing(true);
+    try {
+      const res = await apiRequest("POST", "/api/analyze-progress", { improvement });
+      const data = await res.json();
+      
+      toast({ 
+        title: data.rating,
+        description: data.message,
+        duration: 5000,
+      });
+      setShowInput(false);
+      setImprovement("");
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to analyze progress. Please try again."
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
@@ -89,6 +117,7 @@ export default function Progress() {
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 50 }}
                   className="space-y-4 pt-8 border-t"
                 >
                   <label className="text-lg font-medium block text-center">
@@ -100,40 +129,23 @@ export default function Progress() {
                     value={improvement}
                     onChange={(e) => setImprovement(e.target.value)}
                     data-testid="input-improvement"
+                    disabled={isAnalyzing}
                   />
                   <div className="text-center">
                     <Button 
                       variant="outline" 
-                      onClick={() => {
-                        const words = improvement.trim().split(/\s+/).filter(w => w.length > 0);
-                        const itemsCount = words.length >= 7 ? 7 : (words.length >= 5 ? 5 : (words.length >= 3 ? 3 : (words.length >= 2 ? 2 : (words.length >= 1 ? 1 : 0))));
-                        
-                        let rating = "";
-                        let message = "Thank you for sharing your commitment to growth!";
-                        
-                        if (itemsCount >= 7) {
-                          rating = "5/5 Stars ⭐⭐⭐⭐⭐";
-                        } else if (itemsCount >= 5) {
-                          rating = "4/5 Stars ⭐⭐⭐⭐";
-                        } else if (itemsCount >= 3) {
-                          rating = "3/7 Stars ⭐⭐⭐";
-                        } else if (itemsCount >= 2) {
-                          rating = "2/7 Stars ⭐⭐";
-                          message = "Believe in yourself! You have so much potential to grow and improve even more. Keep going!";
-                        } else if (itemsCount >= 1) {
-                          rating = "1/5 Stars ⭐";
-                          message = "Believe in yourself! You have so much potential to grow and improve even more. Keep going!";
-                        }
-
-                        toast({ 
-                          title: rating,
-                          description: message 
-                        });
-                        setShowInput(false);
-                        setImprovement("");
-                      }}
+                      onClick={handleSaveReflection}
+                      disabled={isAnalyzing || !improvement.trim()}
+                      className="min-h-11"
                     >
-                      Save Reflection
+                      {isAnalyzing ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Analyzing...
+                        </>
+                      ) : (
+                        "Save Reflection"
+                      )}
                     </Button>
                   </div>
                 </motion.div>

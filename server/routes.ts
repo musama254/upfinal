@@ -3,10 +3,45 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import multer from "multer";
 import { insertDashboardSchema, insertDataSourceSchema } from "@shared/schema";
+import OpenAI from "openai";
 
-const upload = multer({ storage: multer.memoryStorage() });
+const openai = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  app.post("/api/analyze-progress", async (req, res) => {
+    try {
+      const { improvement } = req.body;
+      if (!improvement) {
+        return res.status(400).json({ error: "No improvement text provided" });
+      }
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: [
+          {
+            role: "system",
+            content: "You are a supportive and analytical motivational coach. Analyze the user's personal improvement reflection. Determine how many distinct and meaningful improvements they mention (up to 7). Rate them based on the quality and depth of their insights, not just word count. \n\nRating logic:\n- 7+ clear points: 5/5 Stars ⭐⭐⭐⭐⭐\n- 5-6 clear points: 4/5 Stars ⭐⭐⭐⭐\n- 3-4 clear points: 3/7 Stars ⭐⭐⭐\n- 1-2 clear points: 1/5 or 2/7 Stars\n\nReturn JSON only in this format: { \"rating\": \"X/Y Stars ⭐...\", \"message\": \"Motivational feedback\", \"score\": number }.\nIf the score is 2 or lower, include 'Believe in yourself! You have so much potential to grow and improve even more. Keep going!' in the message."
+          },
+          {
+            role: "user",
+            content: improvement
+          }
+        ],
+        response_format: { type: "json_object" }
+      });
+
+      const content = response.choices[0].message.content;
+      if (!content) throw new Error("No response from AI");
+      res.json(JSON.parse(content));
+    } catch (error) {
+      console.error("AI Analysis Error:", error);
+      res.status(500).json({ error: "Failed to analyze progress" });
+    }
+  });
+
   app.get("/api/dashboards", async (req, res) => {
     try {
       const dashboards = await storage.getAllDashboards();
