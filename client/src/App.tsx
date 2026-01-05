@@ -19,7 +19,6 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/dashboard" component={Dashboard} />
       <Route path="/lift-others" component={LiftOthers} />
       <Route path="/real-struggle" component={RealStruggle} />
       <Route path="/contact" component={Contact} />

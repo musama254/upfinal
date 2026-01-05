@@ -144,11 +144,6 @@ export default function LiftOthers() {
             You don't need to be famous or wealthy to lift others. One kind word, one moment of attention, one act of support—these ripple further than you'll ever know.
           </p>
           <div className="flex gap-4 justify-center">
-            <Link href="/dashboard">
-              <Button size="lg" className="min-h-12" data-testid="button-dashboard">
-                Build & Share
-              </Button>
-            </Link>
             <Link href="/">
               <Button size="lg" variant="outline" className="min-h-12" data-testid="button-back-home">
                 Back Home
