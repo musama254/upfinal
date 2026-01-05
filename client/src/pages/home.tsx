@@ -2,9 +2,24 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ArrowRight, Heart, Users, Zap, Target } from "lucide-react";
-import heroImage from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
+import { useState, useEffect } from "react";
+import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
+import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
+import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
+import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
+
+const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
 export default function Home() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % HERO_IMAGES.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
+
   const motivations = [
     {
       icon: Heart,
@@ -56,12 +71,17 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative h-[85vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroImage} 
-            alt="Serene sunrise" 
-            className="w-full h-full object-cover brightness-[0.7]" 
-          />
+        <div className="absolute inset-0 z-0 transition-opacity duration-1000">
+          {HERO_IMAGES.map((img, idx) => (
+            <img
+              key={idx}
+              src={img}
+              alt={`Serene scene ${idx + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover brightness-[0.7] transition-opacity duration-1000 ${
+                idx === currentImageIndex ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
         </div>
         
