@@ -144,21 +144,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-2xl mx-auto text-center">
-          <h3 className="text-3xl md:text-4xl font-bold mb-6">Ready to Make an Impact?</h3>
-          <p className="text-muted-foreground mb-8 text-lg">
-            Use our dashboard builder to transform your data into powerful insights that inspire and uplift your team.
-          </p>
-          <Link href="/dashboard">
-            <Button size="lg" className="min-h-12 gap-2" data-testid="button-start-now">
-              Start Now
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-          </Link>
-        </div>
-      </section>
 
       {/* Navigation Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-muted/50">
