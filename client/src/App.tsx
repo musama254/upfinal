@@ -13,6 +13,7 @@ import TipsDepression from "@/pages/tips-depression";
 import TipsAnxiety from "@/pages/tips-anxiety";
 import TipsChronicMental from "@/pages/tips-chronic";
 import TipsSystemicChallenges from "@/pages/tips-systemic";
+import StartBuilding from "@/pages/start-building";
 
 function Router() {
   return (
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/tips-anxiety" component={TipsAnxiety} />
       <Route path="/tips-chronic" component={TipsChronicMental} />
       <Route path="/tips-systemic" component={TipsSystemicChallenges} />
+      <Route path="/start-building" component={StartBuilding} />
     </Switch>
   );
 }

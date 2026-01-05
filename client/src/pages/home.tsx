@@ -84,7 +84,7 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/dashboard">
+            <Link href="/start-building">
               <Button size="lg" className="min-h-12 gap-2" data-testid="button-start-building">
                 Start Building
                 <ArrowRight className="w-5 h-5" />
