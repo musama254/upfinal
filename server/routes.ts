@@ -10,6 +10,8 @@ const openai = new OpenAI({
   baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
 });
 
+const upload = multer({ storage: multer.memoryStorage() });
+
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/analyze-progress", async (req, res) => {
     try {
