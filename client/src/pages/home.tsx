@@ -147,6 +147,80 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Mental Health Information Section */}
+      <section className="px-4 sm:px-6 lg:px-8 py-24 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h3 className="text-4xl font-bold mb-4 tracking-tight">Understanding Mental Health</h3>
+            <p className="text-muted-foreground text-xl font-light max-w-3xl mx-auto">
+              Knowledge is the first step toward healing and supporting those we love.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="border-none shadow-md bg-muted/20">
+              <CardHeader>
+                <h4 className="text-2xl font-bold text-primary">Depression</h4>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground leading-relaxed">
+                  More than just sadness, depression is a persistent feeling of hopelessness and loss of interest. It affects how you feel, think, and handle daily activities.
+                </p>
+                <div className="pt-4 border-t border-primary/10">
+                  <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Chronic physical pain and fatigue</li>
+                    <li>• Social isolation and withdrawal</li>
+                    <li>• Difficulty maintaining relationships</li>
+                    <li>• Self-harm or suicidal thoughts</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-md bg-muted/20">
+              <CardHeader>
+                <h4 className="text-2xl font-bold text-primary">Anxiety</h4>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground leading-relaxed">
+                  Anxiety involves intense, excessive, and persistent worry and fear about everyday situations. It can feel like a constant state of "high alert."
+                </p>
+                <div className="pt-4 border-t border-primary/10">
+                  <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Panic attacks and heart palpitations</li>
+                    <li>• Sleep disturbances and insomnia</li>
+                    <li>• Digestive and immune system issues</li>
+                    <li>• Avoidance of places or situations</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-none shadow-md bg-muted/20">
+              <CardHeader>
+                <h4 className="text-2xl font-bold text-primary">Mental Health</h4>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground leading-relaxed">
+                  Your mental health includes emotional, psychological, and social well-being. It affects how we think, feel, and act as we handle life's stress.
+                </p>
+                <div className="pt-4 border-t border-primary/10">
+                  <h5 className="font-semibold text-foreground mb-2">Impact on Life:</h5>
+                  <ul className="text-sm text-muted-foreground space-y-1">
+                    <li>• Affects decision-making abilities</li>
+                    <li>• Influences how we relate to others</li>
+                    <li>• Impacts productivity and energy</li>
+                    <li>• Determines how we handle stress</li>
+                  </ul>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Navigation Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-6xl mx-auto">
