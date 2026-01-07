@@ -46,7 +46,7 @@ export default function Contact() {
       icon: Mail,
       title: "Email",
       description: "Send us an email and we'll respond within 24 hours",
-      contact: "hello@motivatehub.com",
+      contact: "hello@pathwaystopeace.com",
     },
     {
       icon: MessageSquare,

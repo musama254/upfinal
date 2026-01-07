@@ -1,4 +1,4 @@
-# Design Guidelines: MotivateHub - Mental Health & Motivation Platform
+# Design Guidelines: PathwaysToPeace - Mental Health & Motivation Platform
 
 ## Design Approach
 

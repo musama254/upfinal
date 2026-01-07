@@ -1,8 +1,8 @@
-# Mobile-First Dashboard Builder
+# PathwaysToPeace - Mental Health & Motivation Platform
 
 ## Overview
 
-This is a mobile-first dashboard builder application designed for designers to create custom data visualizations and reports on-the-go. The application allows users to drag-and-drop widgets, connect data sources (CSV/JSON), and export dashboards as images or PDFs. Built with a focus on touch-first interaction and responsive design, it provides a clean, modern interface inspired by Linear's productivity aesthetic and Notion's modular flexibility.
+PathwaysToPeace is a mobile-first mental health and motivation platform designed to provide a supportive, uplifting experience through inspirational content, wellness guides, and personal growth tracking. Originally conceived as a dashboard builder, the project has evolved into a dedicated space for mental wellness and personal growth.
 
 ## User Preferences
 
