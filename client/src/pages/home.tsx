@@ -76,6 +76,19 @@ export default function Home() {
               <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
             <div className="flex items-center gap-2">
+              <div className="hidden md:flex items-center border rounded-full px-4 py-1.5 gap-4 shadow-sm bg-background/50 backdrop-blur-sm mr-4">
+                <Link href="/">
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Page 1</span>
+                </Link>
+                <div className="w-[1px] h-4 bg-border" />
+                <Link href="/tips">
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Page 2</span>
+                </Link>
+                <div className="w-[1px] h-4 bg-border" />
+                <Link href="/progress">
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Page 3</span>
+                </Link>
+              </div>
               <Link href="/progress">
                 <Button variant="ghost" className="text-sm font-medium">Progress</Button>
               </Link>
