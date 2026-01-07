@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun } from "lucide-react";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
 import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
@@ -76,6 +77,39 @@ export default function Home() {
               <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
             <div className="flex items-center gap-2">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="hover-elevate active-elevate-2">
+                    <LayoutPanelLeft className="h-5 w-5" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right">
+                  <SheetHeader>
+                    <SheetTitle>Quick Access</SheetTitle>
+                    <SheetDescription>
+                      Explore Uplifterra's main features and community resources.
+                    </SheetDescription>
+                  </SheetHeader>
+                  <div className="grid gap-4 py-4">
+                    <Link href="/">
+                      <Button variant="outline" className="w-full justify-start gap-2">
+                        <Heart className="h-4 w-4" /> Home
+                      </Button>
+                    </Link>
+                    <Link href="/tips">
+                      <Button variant="outline" className="w-full justify-start gap-2">
+                        <Zap className="h-4 w-4" /> Wellness Guides
+                      </Button>
+                    </Link>
+                    <Link href="/progress">
+                      <Button variant="outline" className="w-full justify-start gap-2">
+                        <Target className="h-4 w-4" /> Progress Journey
+                      </Button>
+                    </Link>
+                  </div>
+                </SheetContent>
+              </Sheet>
+
               <div className="hidden md:flex items-center border rounded-full px-4 py-1.5 gap-4 shadow-sm bg-background/50 backdrop-blur-sm mr-4">
                 <Link href="/">
                   <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Page 1</span>
