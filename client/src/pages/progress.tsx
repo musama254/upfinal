@@ -65,6 +65,8 @@ export default function Progress() {
   };
 
   return (
+    <div className="min-h-screen bg-background p-4 md:p-8">
+      <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur mb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link href="/">
@@ -81,7 +83,7 @@ export default function Progress() {
         </div>
       </nav>
 
-      <div className="max-w-2xl mx-auto mt-8">
+      <div className="max-w-2xl mx-auto">
         <Link href="/">
           <Button variant="outline" className="mb-8 w-full">Go to Home</Button>
         </Link>
