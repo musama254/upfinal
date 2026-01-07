@@ -68,10 +68,18 @@ export default function LiftOthers() {
               </Button>
             </Link>
             <h1 className="text-2xl font-bold">Lift Others</h1>
-            <div className="w-10" />
+            <Link href="/">
+              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+            </Link>
           </div>
         </div>
       </nav>
+
+      <div className="max-w-4xl mx-auto text-center mt-8">
+        <Link href="/">
+          <Button variant="outline">Back to Home</Button>
+        </Link>
+      </div>
 
       {/* Hero Image */}
       <section className="px-4 sm:px-6 lg:px-8 py-0">

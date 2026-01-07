@@ -65,15 +65,26 @@ export default function Progress() {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8">
-      <div className="max-w-2xl mx-auto">
-        <Link href="/">
-          <Button variant="ghost" className="mb-8 gap-2" data-testid="button-back">
-            <ArrowLeft className="w-4 h-4" />
-            Back Home
-          </Button>
-        </Link>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <Link href="/">
+              <Button variant="ghost" className="gap-2">
+                <ArrowLeft className="w-4 h-4" />
+                Back Home
+              </Button>
+            </Link>
+            <h1 className="text-2xl font-bold tracking-tight text-primary">Progress</h1>
+            <Link href="/">
+              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+            </Link>
+          </div>
+        </div>
+      </nav>
 
+      <div className="max-w-2xl mx-auto mt-8">
+        <Link href="/">
+          <Button variant="outline" className="mb-8 w-full">Go to Home</Button>
+        </Link>
         <Card className="border-none shadow-xl bg-card/50 backdrop-blur">
           <CardHeader className="text-center pb-2">
             <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">

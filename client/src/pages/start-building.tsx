@@ -31,13 +31,20 @@ export default function StartBuilding() {
               </Button>
             </Link>
             <h1 className="text-2xl font-bold tracking-tight text-primary">Start Building</h1>
-            <div className="w-10" />
+            <Link href="/">
+              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+            </Link>
           </div>
         </div>
       </nav>
 
       {/* Content */}
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-muted/20">
+        <div className="max-w-4xl mx-auto text-center">
+          <Link href="/">
+            <Button variant="outline" className="mb-8">Back to Home</Button>
+          </Link>
+        </div>
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 gap-8">
             {quotes.map((quote, index) => (
