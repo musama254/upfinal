@@ -8,6 +8,7 @@ import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
 import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
 import { useTheme } from "@/hooks/use-theme";
+import logoImage from "@assets/Gemini_Generated_Image_th62hgth62hgth62-removebg-preview_1767769597138.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
@@ -66,7 +67,13 @@ export default function Home() {
       <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <h1 className="text-2xl font-bold tracking-tight text-primary">Uplifterra</h1>
+            <div className="flex items-center gap-2">
+              <img 
+                src={logoImage} 
+                alt="Uplifterra Logo" 
+                className="h-10 w-10 object-contain rounded-md" 
+              />
+            </div>
             <div className="flex items-center gap-2">
               <Link href="/progress">
                 <Button variant="ghost" className="text-sm font-medium">Progress</Button>
@@ -307,7 +314,11 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t px-4 sm:px-6 lg:px-8 py-16 bg-background">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-2xl font-bold tracking-tight text-primary">Uplifterra</div>
+          <img 
+            src={logoImage} 
+            alt="Uplifterra Logo" 
+            className="h-12 w-12 object-contain rounded-md" 
+          />
           <p className="text-muted-foreground font-light text-center">© 2025 Uplifterra. Elevating potential through connection and compassion.</p>
           <div className="flex gap-6">
             <Link href="/tips"><span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">Guides</span></Link>
