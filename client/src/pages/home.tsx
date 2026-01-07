@@ -8,7 +8,7 @@ import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
 import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
 import { useTheme } from "@/hooks/use-theme";
-import logoImage from "@assets/iiii_1767771210331.png";
+import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
