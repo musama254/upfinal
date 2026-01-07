@@ -1,17 +1,19 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowRight, Heart, Users, Zap, Target } from "lucide-react";
+import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
 import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
 import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
+import { useTheme } from "@/hooks/use-theme";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -65,9 +67,19 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <h1 className="text-2xl font-bold tracking-tight text-primary">MotivateHub</h1>
-            <Link href="/progress">
-              <Button variant="ghost" className="text-sm font-medium">Progress</Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/progress">
+                <Button variant="ghost" className="text-sm font-medium">Progress</Button>
+              </Link>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>
