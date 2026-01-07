@@ -1,4 +1,4 @@
-# Design Guidelines: PathwaysToPeace - Mental Health & Motivation Platform
+# Design Guidelines: Uplifterra - Mental Health & Motivation Platform
 
 ## Design Approach
 

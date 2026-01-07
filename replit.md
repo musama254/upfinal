@@ -1,8 +1,8 @@
-# PathwaysToPeace - Mental Health & Motivation Platform
+# Uplifterra - Mental Health & Motivation Platform
 
 ## Overview
 
-PathwaysToPeace is a mobile-first mental health and motivation platform designed to provide a supportive, uplifting experience through inspirational content, wellness guides, and personal growth tracking. Originally conceived as a dashboard builder, the project has evolved into a dedicated space for mental wellness and personal growth.
+Uplifterra is a mobile-first mental health and motivation platform designed to provide a supportive, uplifting experience through inspirational content, wellness guides, and personal growth tracking. Originally conceived as a dashboard builder, the project has evolved into a dedicated space for mental wellness and personal growth.
 
 ## User Preferences
 
