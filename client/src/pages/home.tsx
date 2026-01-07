@@ -67,12 +67,13 @@ export default function Home() {
       <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <img 
                 src={logoImage} 
                 alt="Uplifterra Logo" 
-                className="h-10 w-10 object-contain rounded-md" 
+                className="h-12 w-12 object-contain" 
               />
+              <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
             <div className="flex items-center gap-2">
               <Link href="/progress">
@@ -314,11 +315,14 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t px-4 sm:px-6 lg:px-8 py-16 bg-background">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <img 
-            src={logoImage} 
-            alt="Uplifterra Logo" 
-            className="h-12 w-12 object-contain rounded-md" 
-          />
+          <div className="flex items-center gap-3">
+            <img 
+              src={logoImage} 
+              alt="Uplifterra Logo" 
+              className="h-14 w-14 object-contain" 
+            />
+            <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
+          </div>
           <p className="text-muted-foreground font-light text-center">© 2025 Uplifterra. Elevating potential through connection and compassion.</p>
           <div className="flex gap-6">
             <Link href="/tips"><span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">Guides</span></Link>
