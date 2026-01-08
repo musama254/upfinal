@@ -123,9 +123,6 @@ export default function Home() {
                   <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Progress</span>
                 </Link>
               </div>
-              <Link href="/progress">
-                <Button variant="ghost" className="text-sm font-medium">Progress</Button>
-              </Link>
               <Button
                 variant="ghost"
                 size="icon"
