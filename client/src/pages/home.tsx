@@ -216,17 +216,25 @@ export default function Home() {
             {motivations.map((item, index) => {
               const Icon = item.icon;
               return (
-                <Card key={index} className="border-none shadow-sm hover:shadow-md transition-all hover:-translate-y-1 bg-background">
-                  <CardHeader className="pb-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mb-4 border border-primary/10">
-                      <Icon className="w-7 h-7 text-primary" />
-                    </div>
-                    <h4 className="text-xl font-semibold tracking-tight">{item.title}</h4>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-                  </CardContent>
-                </Card>
+                <motion.div
+                  key={index}
+                  whileHover={{ scale: 1.05 }}
+                  className="flex"
+                >
+                  <Card className="border-none shadow-sm hover:shadow-md transition-all bg-background w-full flex flex-col">
+                    <CardHeader className="pb-4">
+                      <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mb-4 border border-primary/10">
+                        <Icon className="w-7 h-7 text-primary" />
+                      </div>
+                      <h4 className="text-xl font-semibold tracking-tight">{item.title}</h4>
+                    </CardHeader>
+                    <CardContent className="flex-1 overflow-hidden group">
+                      <p className="text-muted-foreground leading-relaxed line-clamp-2 group-hover:line-clamp-none transition-all duration-300">
+                        {item.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               );
             })}
           </div>
@@ -244,65 +252,71 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-none shadow-md bg-muted/20">
-              <CardHeader>
-                <h4 className="text-2xl font-bold text-primary">Depression</h4>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground leading-relaxed">
-                  More than just sadness, depression is a persistent feeling of hopelessness and loss of interest. It affects how you feel, think, and handle daily activities.
-                </p>
-                <div className="pt-4 border-t border-primary/10">
-                  <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Chronic physical pain and fatigue</li>
-                    <li>• Social isolation and withdrawal</li>
-                    <li>• Difficulty maintaining relationships</li>
-                    <li>• Self-harm or suicidal thoughts</li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+                <CardHeader>
+                  <h4 className="text-2xl font-bold text-primary">Depression</h4>
+                </CardHeader>
+                <CardContent className="space-y-4 flex-1 overflow-hidden group">
+                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                    More than just sadness, depression is a persistent feeling of hopelessness and loss of interest. It affects how you feel, think, and handle daily activities.
+                  </p>
+                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• Chronic physical pain and fatigue</li>
+                      <li>• Social isolation and withdrawal</li>
+                      <li>• Difficulty maintaining relationships</li>
+                      <li>• Self-harm or suicidal thoughts</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
 
-            <Card className="border-none shadow-md bg-muted/20">
-              <CardHeader>
-                <h4 className="text-2xl font-bold text-primary">Anxiety</h4>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground leading-relaxed">
-                  Anxiety involves intense, excessive, and persistent worry and fear about everyday situations. It can feel like a constant state of "high alert."
-                </p>
-                <div className="pt-4 border-t border-primary/10">
-                  <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Panic attacks and heart palpitations</li>
-                    <li>• Sleep disturbances and insomnia</li>
-                    <li>• Digestive and immune system issues</li>
-                    <li>• Avoidance of places or situations</li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+                <CardHeader>
+                  <h4 className="text-2xl font-bold text-primary">Anxiety</h4>
+                </CardHeader>
+                <CardContent className="space-y-4 flex-1 overflow-hidden group">
+                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                    Anxiety involves intense, excessive, and persistent worry and fear about everyday situations. It can feel like a constant state of "high alert."
+                  </p>
+                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• Panic attacks and heart palpitations</li>
+                      <li>• Sleep disturbances and insomnia</li>
+                      <li>• Digestive and immune system issues</li>
+                      <li>• Avoidance of places or situations</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
 
-            <Card className="border-none shadow-md bg-muted/20">
-              <CardHeader>
-                <h4 className="text-2xl font-bold text-primary">Mental Health</h4>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-muted-foreground leading-relaxed">
-                  Your mental health includes emotional, psychological, and social well-being. It affects how we think, feel, and act as we handle life's stress.
-                </p>
-                <div className="pt-4 border-t border-primary/10">
-                  <h5 className="font-semibold text-foreground mb-2">Impact on Life:</h5>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Affects decision-making abilities</li>
-                    <li>• Influences how we relate to others</li>
-                    <li>• Impacts productivity and energy</li>
-                    <li>• Determines how we handle stress</li>
-                  </ul>
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+                <CardHeader>
+                  <h4 className="text-2xl font-bold text-primary">Mental Health</h4>
+                </CardHeader>
+                <CardContent className="space-y-4 flex-1 overflow-hidden group">
+                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                    Your mental health includes emotional, psychological, and social well-being. It affects how we think, feel, and act as we handle life's stress.
+                  </p>
+                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2">Impact on Life:</h5>
+                    <ul className="text-sm text-muted-foreground space-y-1">
+                      <li>• Affects decision-making abilities</li>
+                      <li>• Influences how we relate to others</li>
+                      <li>• Impacts productivity and energy</li>
+                      <li>• Determines how we handle stress</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle2, Moon, Sun, Apple, Dumbbell, Brain, Coffee, Heart } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function StartBuilding() {
   const healthTips = [
