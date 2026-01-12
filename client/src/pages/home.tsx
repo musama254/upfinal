@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft } from "lucide-react";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
 import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
@@ -288,55 +289,84 @@ export default function Home() {
       {/* Navigation Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-16 tracking-tight">Deepen Your Growth</h3>
+          <h3 className="text-4xl font-bold text-center mb-16 tracking-tight cinematic-slide-up">Deepen Your Growth</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Link href="/lift-others">
-              <Card className="hover:shadow-xl transition-all cursor-pointer h-full border-2 border-transparent hover:border-primary/20 overflow-hidden group">
-                <CardHeader className="bg-primary/5 p-6 border-b border-primary/10">
-                  <h4 className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">Lift Others</h4>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Discover practical ways to support and elevate those around you through conscious action.
-                  </p>
-                  <div className="mt-6 flex items-center text-primary font-medium">
-                    Learn more <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+            {[
+              {
+                href: "/lift-others",
+                title: "Lift Others",
+                desc: "Discover practical ways to support and elevate those around you through conscious action.",
+                details: "Learn how small acts of kindness and intentional support can transform communities. Explore our curated guides on active listening, mentorship, and communal care."
+              },
+              {
+                href: "/real-struggle",
+                title: "Real Struggle",
+                desc: "Understand the authentic challenges of growth and find strategies to overcome self-doubt.",
+                details: "Growth isn't linear. Dive deep into the psychology of resilience and discover how to navigate the 'valley of disappointment' that precedes every major breakthrough."
+              },
+              {
+                href: "/contact",
+                title: "Contact Us",
+                desc: "Join our vibrant community, share your story, and connect with fellow seekers.",
+                details: "We're here to listen. Whether you need support, want to collaborate, or simply wish to share your progress, our doors are always open to you."
+              }
+            ].map((item, i) => {
+              const [isExpanded, setIsExpanded] = useState(false);
+              return (
+                <div 
+                  key={i}
+                  className="relative group"
+                  onClick={() => setIsExpanded(!isExpanded)}
+                >
+                  <motion.div
+                    layout
+                    initial={{ borderRadius: 24 }}
+                    animate={{ 
+                      height: isExpanded ? "auto" : "320px",
+                    }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
+                  >
+                    <CardHeader className="bg-primary/5 p-8 border-b border-primary/10">
+                      <motion.h4 layout="position" className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
+                        {item.title}
+                      </motion.h4>
+                    </CardHeader>
+                    <CardContent className="p-8 flex-1 flex flex-col">
+                      <motion.p layout="position" className="text-muted-foreground text-lg leading-relaxed mb-6">
+                        {item.desc}
+                      </motion.p>
+                      
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
+                              {item.details}
+                            </p>
+                            <Link href={item.href}>
+                              <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
+                                View Full Guide <ArrowRight className="w-5 h-5" />
+                              </Button>
+                            </Link>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
 
-            <Link href="/real-struggle">
-              <Card className="hover:shadow-xl transition-all cursor-pointer h-full border-2 border-transparent hover:border-primary/20 overflow-hidden group">
-                <CardHeader className="bg-primary/5 p-6 border-b border-primary/10">
-                  <h4 className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">Real Struggle</h4>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Understand the authentic challenges of growth and find strategies to overcome self-doubt.
-                  </p>
-                  <div className="mt-6 flex items-center text-primary font-medium">
-                    Explore insights <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-
-            <Link href="/contact">
-              <Card className="hover:shadow-xl transition-all cursor-pointer h-full border-2 border-transparent hover:border-primary/20 overflow-hidden group">
-                <CardHeader className="bg-primary/5 p-6 border-b border-primary/10">
-                  <h4 className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">Contact Us</h4>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    Join our vibrant community, share your story, and connect with fellow seekers.
-                  </p>
-                  <div className="mt-6 flex items-center text-primary font-medium">
-                    Connect now <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+                      {!isExpanded && (
+                        <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
+                          Click to expand <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      )}
+                    </CardContent>
+                  </motion.div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
