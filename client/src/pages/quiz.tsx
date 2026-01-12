@@ -7,28 +7,53 @@ import { Link } from "wouter";
 
 const QUIZ_QUESTIONS = [
   {
-    question: "What is the primary focus of Uplifterra?",
-    options: ["Personal growth and mental wellness", "Space exploration", "Stock market analysis", "Gourmet cooking"],
+    question: "What is a common myth about mental health?",
+    options: ["Mental health is just as important as physical health", "People with mental health issues can't work", "Therapy can be helpful for anyone", "Mental health conditions are common"],
+    correct: 1
+  },
+  {
+    question: "Which of these is a healthy way to cope with stress?",
+    options: ["Ignoring the problem", "Regular physical activity and mindfulness", "Staying up late every night", "Withdrawing from friends"],
+    correct: 1
+  },
+  {
+    question: "What does 'stigma' mean in the context of mental health?",
+    options: ["A type of medication", "A mark of disgrace or negative stereotype", "A diagnostic tool", "A feeling of intense joy"],
+    correct: 1
+  },
+  {
+    question: "Which professional can prescribe medication for mental health?",
+    options: ["Life Coach", "Social Worker", "Psychiatrist", "Counselor"],
+    correct: 2
+  },
+  {
+    question: "What is the importance of 'Self-Care'?",
+    options: ["It is selfish and unnecessary", "It helps maintain overall well-being and resilience", "It's only for people with diagnosed conditions", "It means ignoring other people's needs"],
+    correct: 1
+  },
+  {
+    question: "What is an effective way to support a friend struggling with their mental health?",
+    options: ["Telling them to just 'snap out of it'", "Listening without judgment and encouraging professional help", "Avoiding them until they feel better", "Comparing their struggle to your own"],
+    correct: 1
+  },
+  {
+    question: "True or False: Most people with mental health problems can recover completely.",
+    options: ["True", "False"],
     correct: 0
   },
   {
-    question: "Which of these is a core value mentioned on our platform?",
-    options: ["Extreme competition", "Lift others", "Financial accumulation", "Technological dominance"],
+    question: "When things get difficult, why is 'perseverance' key?",
+    options: ["It guarantees instant success", "It helps you learn from failure and keep moving forward", "It means you never have to ask for help", "It's a way to show off to others"],
     correct: 1
   },
   {
-    question: "How can mindfulness help in daily life?",
-    options: ["It makes you taller", "It helps manage stress and improve focus", "It increases your typing speed", "It replaces the need for sleep"],
+    question: "What should you do when you feel like giving up on a long-term goal?",
+    options: ["Quit immediately", "Remind yourself of your 'why' and take a small break", "Change your goal every time it gets hard", "Blame others for the difficulty"],
     correct: 1
   },
   {
-    question: "What is the 'valley of disappointment' in growth?",
-    options: ["A real geographical location", "The phase where results don't match effort yet", "A feeling after losing a game", "The final stage of success"],
-    correct: 1
-  },
-  {
-    question: "Why is community important for growth?",
-    options: ["To have more social media followers", "To share the journey and support each other", "To compare progress with others", "To avoid doing work alone"],
+    question: "Which mindset best supports 'never giving up'?",
+    options: ["Fixed Mindset (I'm born this way)", "Growth Mindset (I can learn and improve)", "Passive Mindset (Whatever happens, happens)", "Defensive Mindset (It's not my fault)"],
     correct: 1
   }
 ];
