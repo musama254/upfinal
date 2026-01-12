@@ -151,6 +151,18 @@ export default function Home() {
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
+          
+          {/* Brand Overlay */}
+          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1, ease: "easeOut" }}
+              className="text-white/20 text-[12rem] font-black tracking-[-0.05em] select-none leading-none"
+            >
+              Uplifterra
+            </motion.h1>
+          </div>
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
