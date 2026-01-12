@@ -191,7 +191,7 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/start-building">
               <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
-                Start My Journey
+                Health Tips
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
