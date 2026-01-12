@@ -15,6 +15,7 @@ import TipsChronicMental from "@/pages/tips-chronic";
 import TipsSystemicChallenges from "@/pages/tips-systemic";
 import StartBuilding from "@/pages/start-building";
 import Progress from "@/pages/progress";
+import Quiz from "@/pages/quiz";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/progress" component={Progress} />
+          <Route path="/quiz" component={Quiz} />
           <Route path="/lift-others" component={LiftOthers} />
           <Route path="/real-struggle" component={RealStruggle} />
           <Route path="/contact" component={Contact} />

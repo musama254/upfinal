@@ -48,6 +48,17 @@ export const insertDataSourceSchema = dataSourceSchema.omit({ id: true });
 export type DataSource = z.infer<typeof dataSourceSchema>;
 export type InsertDataSource = z.infer<typeof insertDataSourceSchema>;
 
+export const quizSchema = z.object({
+  id: z.string(),
+  question: z.string(),
+  options: z.array(z.string()),
+  correctOption: z.number(),
+});
+
+export const insertQuizSchema = quizSchema.omit({ id: true });
+export type Quiz = z.infer<typeof quizSchema>;
+export type InsertQuiz = z.infer<typeof insertQuizSchema>;
+
 export const dashboardSchema = z.object({
   id: z.string(),
   name: z.string().min(1, "Dashboard name is required"),

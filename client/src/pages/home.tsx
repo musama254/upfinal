@@ -107,6 +107,11 @@ export default function Home() {
                         <Target className="h-4 w-4" /> Progress Journey
                       </Button>
                     </Link>
+                    <Link href="/quiz">
+                      <Button variant="outline" className="w-full justify-start gap-2">
+                        <ArrowRight className="h-4 w-4" /> Growth Quiz
+                      </Button>
+                    </Link>
                   </div>
                 </SheetContent>
               </Sheet>
@@ -122,6 +127,10 @@ export default function Home() {
                 <div className="w-[1px] h-4 bg-border" />
                 <Link href="/progress">
                   <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Progress</span>
+                </Link>
+                <div className="w-[1px] h-4 bg-border" />
+                <Link href="/quiz">
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Quiz</span>
                 </Link>
               </div>
               <Button
