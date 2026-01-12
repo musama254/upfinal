@@ -158,11 +158,11 @@ export default function Home() {
             <span className="text-sm font-medium">Elevate Together</span>
           </div>
           
-          <h2 className="text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight drop-shadow-sm">
-            Your Potential is <span className="text-primary-foreground underline decoration-primary/50 underline-offset-8">Limitless</span>
+          <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl cinematic-slide-up">
+            Your Potential is <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">Limitless</span>
           </h2>
           
-          <p className="text-xl md:text-2xl text-white/90 mb-10 max-w-3xl mx-auto font-light leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
             Every day is an opportunity to grow, inspire, and lift others up. When you invest in your growth, you create a culture that elevates everyone.
           </p>
 
