@@ -6,61 +6,62 @@ import { CheckCircle2, XCircle, ArrowRight, RefreshCcw } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 
-const QUIZ_QUESTIONS = [
+const QUIZ_QUESTIONS = (t: any) => [
   {
-    question: "What is a common myth about mental health?",
-    options: ["Mental health is just as important as physical health", "People with mental health issues can't work", "Therapy can be helpful for anyone", "Mental health conditions are common"],
+    question: t("q1"),
+    options: [t("q1o1"), t("q1o2"), t("q1o3"), t("q1o4")],
     correct: 1
   },
   {
-    question: "Which of these is a healthy way to cope with stress?",
-    options: ["Ignoring the problem", "Regular physical activity and mindfulness", "Staying up late every night", "Withdrawing from friends"],
+    question: t("q2"),
+    options: [t("q2o1"), t("q2o2"), t("q2o3"), t("q2o4")],
     correct: 1
   },
   {
-    question: "What does 'stigma' mean in the context of mental health?",
-    options: ["A type of medication", "A mark of disgrace or negative stereotype", "A diagnostic tool", "A feeling of intense joy"],
+    question: t("q3"),
+    options: [t("q3o1"), t("q3o2"), t("q3o3"), t("q3o4")],
     correct: 1
   },
   {
-    question: "Which professional can prescribe medication for mental health?",
-    options: ["Life Coach", "Social Worker", "Psychiatrist", "Counselor"],
+    question: t("q4"),
+    options: [t("q4o1"), t("q4o2"), t("q4o3"), t("q4o4")],
     correct: 2
   },
   {
-    question: "What is the importance of 'Self-Care'?",
-    options: ["It is selfish and unnecessary", "It helps maintain overall well-being and resilience", "It's only for people with diagnosed conditions", "It means ignoring other people's needs"],
+    question: t("q5"),
+    options: [t("q5o1"), t("q5o2"), t("q5o3"), t("q5o4")],
     correct: 1
   },
   {
-    question: "What is an effective way to support a friend struggling with their mental health?",
-    options: ["Telling them to just 'snap out of it'", "Listening without judgment and encouraging professional help", "Avoiding them until they feel better", "Comparing their struggle to your own"],
+    question: t("q6"),
+    options: [t("q6o1"), t("q6o2"), t("q6o3"), t("q6o4")],
     correct: 1
   },
   {
-    question: "True or False: Most people with mental health problems can recover completely.",
-    options: ["True", "False"],
+    question: t("q7"),
+    options: [t("q7o1"), t("q7o2")],
     correct: 0
   },
   {
-    question: "When things get difficult, why is 'perseverance' key?",
-    options: ["It guarantees instant success", "It helps you learn from failure and keep moving forward", "It means you never have to ask for help", "It's a way to show off to others"],
+    question: t("q8"),
+    options: [t("q8o1"), t("q8o2"), t("q8o3"), t("q8o4")],
     correct: 1
   },
   {
-    question: "What should you do when you feel like giving up on a long-term goal?",
-    options: ["Quit immediately", "Remind yourself of your 'why' and take a small break", "Change your goal every time it gets hard", "Blame others for the difficulty"],
+    question: t("q9"),
+    options: [t("q9o1"), t("q9o2"), t("q9o3"), t("q9o4")],
     correct: 1
   },
   {
-    question: "Which mindset best supports 'never giving up'?",
-    options: ["Fixed Mindset (I'm born this way)", "Growth Mindset (I can learn and improve)", "Passive Mindset (Whatever happens, happens)", "Defensive Mindset (It's not my fault)"],
+    question: t("q10"),
+    options: [t("q10o1"), t("q10o2"), t("q10o3"), t("q10o4")],
     correct: 1
   }
 ];
 
 export default function Quiz() {
   const { t } = useLanguage();
+  const questions = QUIZ_QUESTIONS(t);
   const [currentStep, setCurrentStep] = useState(0);
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
@@ -71,13 +72,13 @@ export default function Quiz() {
     if (isAnswered) return;
     setSelectedOption(index);
     setIsAnswered(true);
-    if (index === QUIZ_QUESTIONS[currentStep].correct) {
+    if (index === questions[currentStep].correct) {
       setScore(score + 1);
     }
   };
 
   const nextQuestion = () => {
-    if (currentStep + 1 < QUIZ_QUESTIONS.length) {
+    if (currentStep + 1 < questions.length) {
       setCurrentStep(currentStep + 1);
       setSelectedOption(null);
       setIsAnswered(false);
@@ -110,9 +111,9 @@ export default function Quiz() {
               <CardTitle className="text-3xl">{t("quizComplete")}</CardTitle>
             </CardHeader>
             <CardContent className="p-8 text-center">
-              <div className="text-6xl font-bold text-primary mb-4">{score}/{QUIZ_QUESTIONS.length}</div>
+              <div className="text-6xl font-bold text-primary mb-4">{score}/{questions.length}</div>
               <p className="text-muted-foreground text-lg mb-8 italic">
-                {score === QUIZ_QUESTIONS.length ? "Incredible! You truly understand the essence of growth." : 
+                {score === questions.length ? "Incredible! You truly understand the essence of growth." : 
                  score >= 3 ? "Great job! You're well on your journey." : 
                  "Every step is a learning opportunity. Keep exploring!"}
               </p>
@@ -133,7 +134,7 @@ export default function Quiz() {
     );
   }
 
-  const currentQuestion = QUIZ_QUESTIONS[currentStep];
+  const currentQuestion = questions[currentStep];
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
@@ -144,14 +145,14 @@ export default function Quiz() {
             <h2 className="text-3xl font-bold mt-1">{t("question")} {currentStep + 1}</h2>
           </div>
           <div className="text-muted-foreground font-medium">
-            {currentStep + 1} {t("of")} {QUIZ_QUESTIONS.length}
+            {currentStep + 1} {t("of")} {questions.length}
           </div>
         </div>
 
         <div className="w-full bg-muted h-2 rounded-full overflow-hidden mb-12">
           <motion.div 
             initial={{ width: 0 }}
-            animate={{ width: `${((currentStep + 1) / QUIZ_QUESTIONS.length) * 100}%` }}
+            animate={{ width: `${((currentStep + 1) / questions.length) * 100}%` }}
             className="h-full bg-primary"
           />
         </div>
@@ -169,7 +170,7 @@ export default function Quiz() {
                 {currentQuestion.question}
               </h3>
               <div className="grid gap-4">
-                {currentQuestion.options.map((option, idx) => {
+                {currentQuestion.options.map((option: string, idx: number) => {
                   const isSelected = selectedOption === idx;
                   const isCorrect = idx === currentQuestion.correct;
                   const showSuccess = isAnswered && isCorrect;
@@ -206,7 +207,7 @@ export default function Quiz() {
                     onClick={nextQuestion} 
                     className="w-full h-14 rounded-full text-lg font-semibold gap-2 shadow-lg hover:shadow-xl transition-all"
                   >
-                    {currentStep + 1 === QUIZ_QUESTIONS.length ? t("finishQuiz") : t("nextQuestion")}
+                    {currentStep + 1 === questions.length ? t("finishQuiz") : t("nextQuestion")}
                     <ArrowRight className="w-5 h-5" />
                   </Button>
                 </motion.div>

@@ -32,23 +32,23 @@ export default function Home() {
   const motivations = [
     {
       icon: Heart,
-      title: "Lift Others",
-      description: "Every action you take to help someone else creates ripples of positive change in the world.",
+      title: t("liftOthersTitle"),
+      description: t("liftOthersDesc"),
     },
     {
       icon: Users,
-      title: "Build Community",
-      description: "Together we're stronger. Connect with others who share your passion for growth and impact.",
+      title: t("buildCommunityTitle"),
+      description: t("buildCommunityDesc"),
     },
     {
       icon: Zap,
-      title: "Stay Inspired",
-      description: "Inspiration is contagious. Share your journey and watch others light up with possibility.",
+      title: t("stayInspiredTitle"),
+      description: t("stayInspiredDesc"),
     },
     {
       icon: Target,
-      title: "Make It Count",
-      description: "Your efforts matter. Transform data into insights that create real, meaningful change.",
+      title: t("makeItCountTitle"),
+      description: t("makeItCountDesc"),
     },
   ];
 
@@ -252,7 +252,7 @@ export default function Home() {
           <div className="text-center mb-16">
             <h3 className="text-4xl font-bold mb-4 tracking-tight">{t("mentalHealthTitle")}</h3>
             <p className="text-muted-foreground text-xl font-light max-w-3xl mx-auto">
-              Knowledge is the first step toward healing and supporting those we love.
+              {t("knowledgeStep")}
             </p>
           </div>
 
@@ -260,14 +260,14 @@ export default function Home() {
             <motion.div whileHover={{ scale: 1.02 }} className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">Depression</h4>
+                  <h4 className="text-2xl font-bold text-primary">{t("depressionTitle")}</h4>
                 </CardHeader>
                 <CardContent className="space-y-4 flex-1 overflow-hidden group">
                   <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
-                    More than just sadness, depression is a persistent feeling of hopelessness and loss of interest. It affects how you feel, think, and handle daily activities.
+                    {t("depressionDesc")}
                   </p>
                   <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                    <h5 className="font-semibold text-foreground mb-2">{t("whatItLeadsTo")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Chronic physical pain and fatigue</li>
                       <li>• Social isolation and withdrawal</li>
@@ -282,14 +282,14 @@ export default function Home() {
             <motion.div whileHover={{ scale: 1.02 }} className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">Anxiety</h4>
+                  <h4 className="text-2xl font-bold text-primary">{t("anxietyTitle")}</h4>
                 </CardHeader>
                 <CardContent className="space-y-4 flex-1 overflow-hidden group">
                   <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
-                    Anxiety involves intense, excessive, and persistent worry and fear about everyday situations. It can feel like a constant state of "high alert."
+                    {t("anxietyDesc")}
                   </p>
                   <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">What it can lead to:</h5>
+                    <h5 className="font-semibold text-foreground mb-2">{t("whatItLeadsTo")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Panic attacks and heart palpitations</li>
                       <li>• Sleep disturbances and insomnia</li>
@@ -304,14 +304,14 @@ export default function Home() {
             <motion.div whileHover={{ scale: 1.02 }} className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">Mental Health</h4>
+                  <h4 className="text-2xl font-bold text-primary">{t("mentalHealthGeneral")}</h4>
                 </CardHeader>
                 <CardContent className="space-y-4 flex-1 overflow-hidden group">
                   <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
-                    Your mental health includes emotional, psychological, and social well-being. It affects how we think, feel, and act as we handle life's stress.
+                    {t("mentalHealthGeneralDesc")}
                   </p>
                   <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">Impact on Life:</h5>
+                    <h5 className="font-semibold text-foreground mb-2">{t("impactOnLife")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Affects decision-making abilities</li>
                       <li>• Influences how we relate to others</li>

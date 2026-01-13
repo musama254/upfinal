@@ -10,29 +10,29 @@ export default function Tips() {
   const tipCategories = [
     {
       icon: Brain,
-      title: "Recovering from Depression",
-      description: "Hope is real. Recovery is possible. Learn practical steps to emerge from depression's darkness.",
+      title: t("recoveringDepression"),
+      description: t("recoveringDepressionDesc"),
       color: "hsl(291, 64%, 42%)",
       link: "/tips-depression",
     },
     {
       icon: Gauge,
-      title: "Managing Anxiety",
-      description: "From temporary worries to severe anxiety—techniques that help you regain control and calm your nervous system.",
+      title: t("managingAnxiety"),
+      description: t("managingAnxietyDesc"),
       color: "hsl(45, 93%, 47%)",
       link: "/tips-anxiety",
     },
     {
       icon: Zap,
-      title: "Chronic Mental Health",
-      description: "Living with long-term conditions requires strategy and compassion. You can thrive despite your diagnosis.",
+      title: t("chronicMentalHealth"),
+      description: t("chronicMentalHealthDesc"),
       color: "hsl(186, 100%, 42%)",
       link: "/tips-chronic",
     },
     {
       icon: AlertCircle,
-      title: "Systemic Challenges",
-      description: "Facing discrimination, poverty, and injustice affects mental health. Your pain is valid. Healing includes fighting for change.",
+      title: t("systemicChallenges"),
+      description: t("systemicChallengesDesc"),
       color: "hsl(3, 90%, 52%)",
       link: "/tips-systemic",
     },
@@ -103,7 +103,7 @@ export default function Tips() {
                     <CardContent className="flex-1">
                       <p className="text-muted-foreground mb-4">{category.description}</p>
                       <Button variant="outline" size="sm" data-testid={`button-view-${index}`}>
-                        Read Guide →
+                        {t("readGuide")} →
                       </Button>
                     </CardContent>
                   </Card>

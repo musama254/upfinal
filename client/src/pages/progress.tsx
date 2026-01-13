@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
+import { useLanguage } from "@/hooks/use-language";
 
 const MOTIVATION_MESSAGES = [
   "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory.",
@@ -19,6 +20,7 @@ const MOTIVATION_MESSAGES = [
 ];
 
 export default function Progress() {
+  const { t } = useLanguage();
   const [showInput, setShowInput] = useState(false);
   const [improvement, setImprovement] = useState("");
   const [messageIndex, setMessageIndex] = useState(0);
@@ -72,12 +74,12 @@ export default function Progress() {
             <Link href="/">
               <Button variant="ghost" className="gap-2">
                 <ArrowLeft className="w-4 h-4" />
-                Back Home
+                {t("backHome")}
               </Button>
             </Link>
-            <h1 className="text-2xl font-bold tracking-tight text-primary">Progress</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-primary">{t("progress")}</h1>
             <Link href="/">
-              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+              <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
             </Link>
           </div>
         </div>
@@ -85,23 +87,23 @@ export default function Progress() {
 
       <div className="max-w-2xl mx-auto">
         <Link href="/">
-          <Button variant="outline" className="mb-8 w-full">Go to Home</Button>
+          <Button variant="outline" className="mb-8 w-full">{t("backHome")}</Button>
         </Link>
         <Card className="border-none shadow-xl bg-card/50 backdrop-blur">
           <CardHeader className="text-center pb-2">
             <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
               <Sparkles className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight">Your Progress Journey</h1>
+            <h1 className="text-3xl font-bold tracking-tight">{t("progressJourney")}</h1>
           </CardHeader>
           <CardContent className="space-y-8 p-8">
             <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
               <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-primary" />
-                Before you proceed...
+                {t("beforeProceed")}
               </h2>
               <p className="text-muted-foreground leading-relaxed text-lg">
-                True growth requires intentionality. Before you press the button below, we invite you to reflect on <span className="text-foreground font-semibold">7 things</span> you can improve about yourself.
+                {t("intentionalityDesc")}
               </p>
               <ul className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-muted-foreground">
                 <li className="flex items-center gap-2">• Building Confidence</li>
@@ -121,7 +123,7 @@ export default function Progress() {
                 onClick={handlePress}
                 data-testid="button-motivation"
               >
-                Press for Motivation
+                {t("pressMotivation")}
               </Button>
             </div>
 
