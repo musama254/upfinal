@@ -29,12 +29,12 @@ export default function Progress() {
 
   const handlePress = () => {
     setShowInput(true);
-    const nextIndex = (messageIndex + 1) % MOTIVATION_MESSAGES.length;
+    const nextIndex = (messageIndex + 1) % 7; // We have 7 motivation keys
     setMessageIndex(nextIndex);
 
     toast({
-      title: "🔥 UNSTOPPABLE!",
-      description: MOTIVATION_MESSAGES[messageIndex],
+      title: `🔥 ${t("unstoppable")}`,
+      description: t(`motivation${nextIndex + 1}`),
       duration: 5000,
       className: "bg-primary text-primary-foreground border-none font-black text-lg p-6 shadow-2xl animate-in zoom-in-95 duration-300",
     });
@@ -49,7 +49,7 @@ export default function Progress() {
       const data = await res.json();
       
       toast({ 
-        title: data.rating,
+        title: t("reflectionSuccess"),
         description: data.message,
         duration: 5000,
       });
@@ -59,7 +59,7 @@ export default function Progress() {
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Failed to analyze progress. Please try again."
+        description: t("errorAnalyze")
       });
     } finally {
       setIsAnalyzing(false);
@@ -136,10 +136,10 @@ export default function Progress() {
                   className="space-y-4 pt-8 border-t"
                 >
                   <label className="text-lg font-medium block text-center">
-                    Tell us what you want to improve about yourself
+                    {t("tellUsImprove")}
                   </label>
                   <Textarea
-                    placeholder="Share your thoughts here..."
+                    placeholder={t("shareThoughts")}
                     className="min-h-[120px] text-lg p-4 rounded-xl resize-none focus-visible:ring-primary"
                     value={improvement}
                     onChange={(e) => setImprovement(e.target.value)}
@@ -156,10 +156,10 @@ export default function Progress() {
                       {isAnalyzing ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Analyzing...
+                          {t("analyzing")}
                         </>
                       ) : (
-                        "Save Reflection"
+                        t("saveReflection")
                       )}
                     </Button>
                   </div>

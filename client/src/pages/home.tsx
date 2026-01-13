@@ -334,20 +334,20 @@ export default function Home() {
             {[
               {
                 href: "/lift-others",
-                title: "Lift Others",
-                desc: "Discover practical ways to support and elevate those around you through conscious action.",
+                title: t("liftOthersTitle"),
+                desc: t("liftOthersDesc"),
                 details: "Learn how small acts of kindness and intentional support can transform communities. Explore our curated guides on active listening, mentorship, and communal care."
               },
               {
                 href: "/real-struggle",
-                title: "Real Struggle",
-                desc: "Understand the authentic challenges of growth and find strategies to overcome self-doubt.",
+                title: t("realStruggleTitle"),
+                desc: t("realStruggleDesc"),
                 details: "Growth isn't linear. Dive deep into the psychology of resilience and discover how to navigate the 'valley of disappointment' that precedes every major breakthrough."
               },
               {
                 href: "/contact",
-                title: "Contact Us",
-                desc: "Join our vibrant community, share your story, and connect with fellow seekers.",
+                title: t("contactUsTitle"),
+                desc: t("contactUsDesc"),
                 details: "We're here to listen. Whether you need support, want to collaborate, or simply wish to share your progress, our doors are always open to you."
               }
             ].map((item, i) => {
@@ -399,7 +399,7 @@ export default function Home() {
 
                       {!isExpanded && (
                         <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
-                          Click to expand <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </div>
                       )}
                     </CardContent>
@@ -414,7 +414,7 @@ export default function Home() {
       {/* Testimonials */}
       <section className="px-4 sm:px-6 lg:px-8 py-24 bg-primary/5">
         <div className="max-w-5xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-20 tracking-tight">Voices of Wisdom</h3>
+          <h3 className="text-4xl font-bold text-center mb-20 tracking-tight">{t("voicesOfWisdom")}</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((item, index) => (
               <div key={index} className="flex flex-col text-center italic">

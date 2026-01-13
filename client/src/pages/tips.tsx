@@ -116,13 +116,13 @@ export default function Tips() {
 
       <section className="px-4 sm:px-6 lg:px-8 py-20 bg-muted/30">
         <div className="max-w-2xl mx-auto text-center">
-          <h3 className="text-3xl font-bold mb-6">Remember</h3>
+          <h3 className="text-3xl font-bold mb-6">{t("rememberTitle")}</h3>
           <p className="text-lg text-muted-foreground mb-8">
-            Your mental health matters. You deserve support. Healing is possible—not always easy, but always possible. Take these tips at your own pace, and reach out for professional help whenever you need it.
+            {t("rememberDesc")}
           </p>
           <Link href="/">
             <Button size="lg" className="min-h-12" data-testid="button-home">
-              Back Home
+              {t("backHome")}
             </Button>
           </Link>
         </div>
