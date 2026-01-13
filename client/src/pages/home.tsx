@@ -10,6 +10,8 @@ import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
 import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
 import { useTheme } from "@/hooks/use-theme";
+import { useLanguage } from "@/hooks/use-language";
+import { LanguageSelector } from "@/components/language-selector";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
@@ -17,6 +19,8 @@ const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { theme, setTheme } = useTheme();
+
+  const { t } = useLanguage();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -78,6 +82,7 @@ export default function Home() {
               <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
             <div className="flex items-center gap-2">
+              <LanguageSelector />
               <Sheet>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" className="hover-elevate active-elevate-2">
@@ -94,22 +99,22 @@ export default function Home() {
                   <div className="grid gap-4 py-4">
                     <Link href="/">
                       <Button variant="outline" className="w-full justify-start gap-2">
-                        <Heart className="h-4 w-4" /> Home
+                        <Heart className="h-4 w-4" /> {t("home")}
                       </Button>
                     </Link>
                     <Link href="/tips">
                       <Button variant="outline" className="w-full justify-start gap-2">
-                        <Zap className="h-4 w-4" /> Wellness Guides
+                        <Zap className="h-4 w-4" /> {t("guides")}
                       </Button>
                     </Link>
                     <Link href="/progress">
                       <Button variant="outline" className="w-full justify-start gap-2">
-                        <Target className="h-4 w-4" /> Progress Journey
+                        <Target className="h-4 w-4" /> {t("progress")}
                       </Button>
                     </Link>
                     <Link href="/quiz">
                       <Button variant="outline" className="w-full justify-start gap-2">
-                        <ArrowRight className="h-4 w-4" /> Growth Quiz
+                        <ArrowRight className="h-4 w-4" /> {t("quiz")}
                       </Button>
                     </Link>
                   </div>
@@ -118,19 +123,19 @@ export default function Home() {
 
               <div className="hidden md:flex items-center border rounded-full px-4 py-1.5 gap-4 shadow-sm bg-background/50 backdrop-blur-sm mr-4">
                 <Link href="/">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Home</span>
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("home")}</span>
                 </Link>
                 <div className="w-[1px] h-4 bg-border" />
                 <Link href="/tips">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Guides</span>
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("guides")}</span>
                 </Link>
                 <div className="w-[1px] h-4 bg-border" />
                 <Link href="/progress">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Progress</span>
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("progress")}</span>
                 </Link>
                 <div className="w-[1px] h-4 bg-border" />
                 <Link href="/quiz">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">Quiz</span>
+                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("quiz")}</span>
                 </Link>
               </div>
               <Button
@@ -181,23 +186,23 @@ export default function Home() {
           </div>
           
           <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl cinematic-slide-up">
-            Your Potential is <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">Limitless</span>
+            {t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">{t("heroSubtitle")}</span>
           </h2>
           
           <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
-            Every day is an opportunity to grow, inspire, and lift others up. When you invest in your growth, you create a culture that elevates everyone.
+            {t("heroDesc")}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link href="/start-building">
               <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
-                Health Tips
+                {t("startJourney")}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link href="/tips">
               <Button size="lg" variant="outline" className="min-h-14 px-8 text-lg font-medium bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 transition-all">
-                Explore Guides
+                {t("exploreGuides")}
               </Button>
             </Link>
           </div>
@@ -208,7 +213,7 @@ export default function Home() {
       <section className="px-4 sm:px-6 lg:px-8 py-24 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-20">
-            <h3 className="text-4xl font-bold mb-4 tracking-tight">Our Core Values</h3>
+            <h3 className="text-4xl font-bold mb-4 tracking-tight">{t("coreValues")}</h3>
             <p className="text-muted-foreground text-xl font-light">The foundation of personal and collective growth</p>
           </div>
 
@@ -245,7 +250,7 @@ export default function Home() {
       <section className="px-4 sm:px-6 lg:px-8 py-24 bg-background">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h3 className="text-4xl font-bold mb-4 tracking-tight">Understanding Mental Health</h3>
+            <h3 className="text-4xl font-bold mb-4 tracking-tight">{t("mentalHealthTitle")}</h3>
             <p className="text-muted-foreground text-xl font-light max-w-3xl mx-auto">
               Knowledge is the first step toward healing and supporting those we love.
             </p>

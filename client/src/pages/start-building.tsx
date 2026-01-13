@@ -4,7 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle2, Moon, Sun, Apple, Dumbbell, Brain, Coffee, Heart } from "lucide-react";
 import { motion } from "framer-motion";
 
+import { useLanguage } from "@/hooks/use-language";
+
 export default function StartBuilding() {
+  const { t } = useLanguage();
   const healthTips = [
     {
       icon: Apple,
@@ -55,9 +58,9 @@ export default function StartBuilding() {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
-            <h1 className="text-2xl font-bold tracking-tight text-primary">Health & Wellness Tips</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-primary">{t("healthTipsTitle")}</h1>
             <Link href="/">
-              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+              <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
             </Link>
           </div>
         </div>
