@@ -2,9 +2,11 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ArrowLeft, Brain, Gauge, Zap, AlertCircle } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 import wellnessImage from "@assets/generated_images/mental_wellness_meditation_space.png";
 
 export default function Tips() {
+  const { t } = useLanguage();
   const tipCategories = [
     {
       icon: Brain,
@@ -46,9 +48,9 @@ export default function Tips() {
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
-            <h1 className="text-2xl font-bold">Tips for Mental Wellness</h1>
+            <h1 className="text-2xl font-bold">{t("mentalWellnessTips")}</h1>
             <Link href="/">
-              <Button variant="ghost" className="text-sm font-medium">Home</Button>
+              <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
             </Link>
           </div>
         </div>
@@ -56,7 +58,7 @@ export default function Tips() {
 
       <div className="max-w-4xl mx-auto text-center mt-8">
         <Link href="/">
-          <Button variant="outline">Back to Home</Button>
+          <Button variant="outline">{t("backHome")}</Button>
         </Link>
       </div>
 
@@ -70,10 +72,10 @@ export default function Tips() {
       <section className="px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Mental Health <span className="text-primary">Guidance</span>
+            {t("mentalHealthGuidance")}
           </h2>
           <p className="text-lg text-muted-foreground">
-            Real support for real struggles. Whether you're facing depression, anxiety, chronic conditions, or systemic challenges, these guides offer practical wisdom and compassion.
+            {t("mentalHealthDesc")}
           </p>
         </div>
       </section>

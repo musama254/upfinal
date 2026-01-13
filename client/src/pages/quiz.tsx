@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle, ArrowRight, RefreshCcw } from "lucide-react";
 import { Link } from "wouter";
+import { useLanguage } from "@/hooks/use-language";
 
 const QUIZ_QUESTIONS = [
   {
@@ -59,6 +60,7 @@ const QUIZ_QUESTIONS = [
 ];
 
 export default function Quiz() {
+  const { t } = useLanguage();
   const [currentStep, setCurrentStep] = useState(0);
   const [score, setScore] = useState(0);
   const [showResult, setShowResult] = useState(false);
@@ -105,7 +107,7 @@ export default function Quiz() {
               <div className="mx-auto w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-12 h-12" />
               </div>
-              <CardTitle className="text-3xl">Quiz Complete!</CardTitle>
+              <CardTitle className="text-3xl">{t("quizComplete")}</CardTitle>
             </CardHeader>
             <CardContent className="p-8 text-center">
               <div className="text-6xl font-bold text-primary mb-4">{score}/{QUIZ_QUESTIONS.length}</div>
@@ -116,11 +118,11 @@ export default function Quiz() {
               </p>
               <div className="flex flex-col gap-4">
                 <Button onClick={resetQuiz} variant="outline" className="h-12 rounded-full gap-2">
-                  <RefreshCcw className="w-4 h-4" /> Try Again
+                  <RefreshCcw className="w-4 h-4" /> {t("tryAgain")}
                 </Button>
                 <Link href="/">
                   <Button className="w-full h-12 rounded-full gap-2">
-                    Back to Home <ArrowRight className="w-4 h-4" />
+                    {t("backHome")} <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
               </div>
@@ -138,11 +140,11 @@ export default function Quiz() {
       <div className="max-w-2xl w-full">
         <div className="mb-8 flex justify-between items-end px-2">
           <div>
-            <span className="text-primary text-sm font-bold uppercase tracking-widest">Growth Quiz</span>
-            <h2 className="text-3xl font-bold mt-1">Question {currentStep + 1}</h2>
+            <span className="text-primary text-sm font-bold uppercase tracking-widest">Uplifterra Quiz</span>
+            <h2 className="text-3xl font-bold mt-1">{t("question")} {currentStep + 1}</h2>
           </div>
           <div className="text-muted-foreground font-medium">
-            {currentStep + 1} of {QUIZ_QUESTIONS.length}
+            {currentStep + 1} {t("of")} {QUIZ_QUESTIONS.length}
           </div>
         </div>
 
@@ -204,7 +206,7 @@ export default function Quiz() {
                     onClick={nextQuestion} 
                     className="w-full h-14 rounded-full text-lg font-semibold gap-2 shadow-lg hover:shadow-xl transition-all"
                   >
-                    {currentStep + 1 === QUIZ_QUESTIONS.length ? "Finish Quiz" : "Next Question"}
+                    {currentStep + 1 === QUIZ_QUESTIONS.length ? t("finishQuiz") : t("nextQuestion")}
                     <ArrowRight className="w-5 h-5" />
                   </Button>
                 </motion.div>
