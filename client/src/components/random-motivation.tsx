@@ -1,26 +1,25 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, X, Cat, Dog, Flame } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
 
 const MOTIVATIONS = [
-  { message: "You are capable of amazing things.", icon: Dog },
-  { message: "Your potential is endless.", icon: Cat },
-  { message: "Every small step counts.", icon: Flame },
-  { message: "You are stronger than you think.", icon: Dog },
-  { message: "Focus on the good.", icon: Cat },
-  { message: "You've got this!", icon: Flame },
-  { message: "Believe in yourself.", icon: Dog },
-  { message: "Make today wonderful.", icon: Cat },
-  { message: "Your progress matters.", icon: Flame },
-  { message: "Stay positive, stay fighting.", icon: Dog },
+  "You are capable of amazing things.",
+  "Your potential is endless.",
+  "Every small step counts.",
+  "You are stronger than you think.",
+  "Focus on the good.",
+  "You've got this!",
+  "Believe in yourself.",
+  "Make today wonderful.",
+  "Your progress matters.",
+  "Stay positive, stay fighting.",
 ];
 
 export function RandomMotivation() {
   const [isVisible, setIsVisible] = useState(false);
   const [message, setMessage] = useState("");
-  const [AnimalIcon, setAnimalIcon] = useState<any>(Dog);
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -28,9 +27,8 @@ export function RandomMotivation() {
       // Show every 30-60 seconds randomly
       const delay = Math.random() * 30000 + 30000;
       const timeout = setTimeout(() => {
-        const randomItem = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
-        setMessage(randomItem.message);
-        setAnimalIcon(() => randomItem.icon);
+        const randomMsg = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
+        setMessage(randomMsg);
         setIsVisible(true);
         
         // Auto hide after 8 seconds
@@ -64,16 +62,11 @@ export function RandomMotivation() {
               transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
               className="absolute -right-4 -top-4 opacity-10"
             >
-              <AnimalIcon size={80} />
+              <Sparkles size={80} />
             </motion.div>
 
             <div className="flex justify-between items-start">
-              <div className="flex items-center gap-2">
-                <AnimalIcon className="h-6 w-6 text-yellow-300 animate-bounce" />
-                <span className="text-xs font-bold uppercase tracking-wider opacity-70">
-                  {AnimalIcon === Dog ? "Puppy Power!" : AnimalIcon === Cat ? "Kitty Comfort!" : "Dragon Drive!"}
-                </span>
-              </div>
+              <Sparkles className="h-5 w-5 text-yellow-300 animate-pulse" />
               <button 
                 onClick={() => setIsVisible(false)}
                 className="text-primary-foreground/60 hover:text-primary-foreground transition-colors"
