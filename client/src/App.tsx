@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import { AnimatePresence, motion } from "framer-motion";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import Home from "@/pages/home";
 import LiftOthers from "@/pages/lift-others";
 import RealStruggle from "@/pages/real-struggle";
@@ -59,6 +60,7 @@ function App() {
         <LanguageProvider>
           <Toaster />
           <Router />
+          <ScrollToTop />
         </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
