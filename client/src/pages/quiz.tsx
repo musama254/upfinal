@@ -2,9 +2,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, ArrowRight, RefreshCcw } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowRight, RefreshCcw, Moon, Sun } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 const QUIZ_QUESTIONS = (t: any) => [
   {
@@ -60,6 +62,7 @@ const QUIZ_QUESTIONS = (t: any) => [
 ];
 
 export default function Quiz() {
+  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const questions = QUIZ_QUESTIONS(t);
   const [currentStep, setCurrentStep] = useState(0);
@@ -144,8 +147,19 @@ export default function Quiz() {
             <span className="text-primary text-sm font-bold uppercase tracking-widest">Uplifterra Quiz</span>
             <h2 className="text-3xl font-bold mt-1">{t("question")} {currentStep + 1}</h2>
           </div>
-          <div className="text-muted-foreground font-medium">
-            {currentStep + 1} {t("of")} {questions.length}
+          <div className="flex items-center gap-4">
+            <LanguageSelector />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              data-testid="button-theme-toggle"
+            >
+              {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            </Button>
+            <div className="text-muted-foreground font-medium">
+              {currentStep + 1} {t("of")} {questions.length}
+            </div>
           </div>
         </div>
 

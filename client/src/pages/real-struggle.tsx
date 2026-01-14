@@ -1,10 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, AlertCircle, Zap, TrendingUp, Shield } from "lucide-react";
+import { ArrowLeft, AlertCircle, Zap, TrendingUp, Shield, Moon, Sun } from "lucide-react";
 import triumphImage from "@assets/generated_images/overcoming_struggles_triumph.png";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function RealStruggle() {
+  const { theme, setTheme } = useTheme();
   const challenges = [
     {
       icon: AlertCircle,
@@ -55,6 +58,17 @@ export default function RealStruggle() {
             <Link href="/">
               <Button variant="ghost" className="text-sm font-medium">Home</Button>
             </Link>
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

@@ -1,10 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, Lightbulb, Network, Heart, Shield } from "lucide-react";
+import { ArrowLeft, Lightbulb, Network, Heart, Shield, Moon, Sun } from "lucide-react";
 import teamImage from "@assets/generated_images/diverse_team_collaboration.png";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function TipsSystemicChallenges() {
+  const { theme, setTheme } = useTheme();
   const approaches = [
     {
       icon: Lightbulb,
@@ -42,7 +45,17 @@ export default function TipsSystemicChallenges() {
               </Button>
             </Link>
             <h1 className="text-2xl font-bold">Systemic Challenges</h1>
-            <div className="w-10" />
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

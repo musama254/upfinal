@@ -1,10 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, Gauge, Brain, Wind, Shield } from "lucide-react";
+import { ArrowLeft, Gauge, Brain, Wind, Shield, Moon, Sun } from "lucide-react";
 import wellnessImage from "@assets/generated_images/mental_wellness_meditation_space.png";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function TipsAnxiety() {
+  const { theme, setTheme } = useTheme();
   const techniques = [
     {
       icon: Wind,
@@ -42,7 +45,17 @@ export default function TipsAnxiety() {
               </Button>
             </Link>
             <h1 className="text-2xl font-bold">Managing Anxiety</h1>
-            <div className="w-10" />
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

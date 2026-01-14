@@ -5,11 +5,14 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowLeft, Mail, MessageSquare, Phone, Moon, Sun } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import teamImage from "@assets/generated_images/diverse_team_collaboration.png";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function Contact() {
+  const { theme, setTheme } = useTheme();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -80,6 +83,17 @@ export default function Contact() {
             <Link href="/">
               <Button variant="ghost" className="text-sm font-medium">Home</Button>
             </Link>
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

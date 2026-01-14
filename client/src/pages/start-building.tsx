@@ -5,8 +5,11 @@ import { ArrowLeft, CheckCircle2, Moon, Sun, Apple, Dumbbell, Brain, Coffee, Hea
 import { motion } from "framer-motion";
 
 import { useLanguage } from "@/hooks/use-language";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function StartBuilding() {
+  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const healthTips = [
     {
@@ -62,6 +65,17 @@ export default function StartBuilding() {
             <Link href="/">
               <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
             </Link>
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

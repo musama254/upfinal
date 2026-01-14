@@ -1,10 +1,13 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, Heart, Users, MessageCircle, Gift, Lightbulb, Handshake } from "lucide-react";
+import { ArrowLeft, Heart, Users, MessageCircle, Gift, Lightbulb, Handshake, Moon, Sun } from "lucide-react";
 import communityImage from "@assets/generated_images/community_lifting_together.png";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 export default function LiftOthers() {
+  const { theme, setTheme } = useTheme();
   const actions = [
     {
       icon: Heart,
@@ -71,6 +74,17 @@ export default function LiftOthers() {
             <Link href="/">
               <Button variant="ghost" className="text-sm font-medium">Home</Button>
             </Link>
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+            </div>
           </div>
         </div>
       </nav>

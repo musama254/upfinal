@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowLeft, Sparkles, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowLeft, Sparkles, CheckCircle2, Loader2, Moon, Sun } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest } from "@/lib/queryClient";
 import { useLanguage } from "@/hooks/use-language";
+import { useTheme } from "@/hooks/use-theme";
+import { LanguageSelector } from "@/components/language-selector";
 
 const MOTIVATION_MESSAGES = [
   "YOUR POTENTIAL IS ABSOLUTELY LIMITLESS! You are crushing your goals and every single step you take is a massive victory.",
@@ -20,6 +22,7 @@ const MOTIVATION_MESSAGES = [
 ];
 
 export default function Progress() {
+  const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
   const [showInput, setShowInput] = useState(false);
   const [improvement, setImprovement] = useState("");
@@ -78,9 +81,20 @@ export default function Progress() {
               </Button>
             </Link>
             <h1 className="text-2xl font-bold tracking-tight text-primary">{t("progress")}</h1>
-            <Link href="/">
-              <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+              <Link href="/">
+                <Button variant="ghost" className="text-sm font-medium">{t("home")}</Button>
+              </Link>
+            </div>
           </div>
         </div>
       </nav>
