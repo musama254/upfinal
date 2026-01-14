@@ -2,9 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft } from "lucide-react";
+import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
 import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
 import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
@@ -14,7 +13,6 @@ import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
 import { useAuth } from "@/hooks/use-auth";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { LogOut } from "lucide-react";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
@@ -22,8 +20,8 @@ const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { theme, setTheme } = useTheme();
-
   const { t } = useLanguage();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -31,8 +29,6 @@ export default function Home() {
     }, 2000);
     return () => clearInterval(timer);
   }, []);
-
-  const { user, logout } = useAuth();
 
   const motivations = [
     {
@@ -190,18 +186,6 @@ export default function Home() {
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
-          
-          {/* Brand Overlay */}
-          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="text-white/20 text-[12rem] font-black tracking-[-0.05em] select-none leading-none"
-            >
-              Uplifterra
-            </motion.h1>
-          </div>
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
@@ -210,11 +194,11 @@ export default function Home() {
             <span className="text-sm font-medium">Elevate Together</span>
           </div>
           
-          <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl cinematic-slide-up">
+          <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl">
             {t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">{t("heroSubtitle")}</span>
           </h2>
           
-          <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
+          <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide">
             {t("heroDesc")}
           </p>
 
@@ -301,7 +285,7 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             <div className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
@@ -323,7 +307,7 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
             <div className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
@@ -345,7 +329,7 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -353,7 +337,7 @@ export default function Home() {
       {/* Navigation Section */}
       <section className="px-4 sm:px-6 lg:px-8 py-24">
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-16 tracking-tight cinematic-slide-up">Deepen Your Growth</h3>
+          <h3 className="text-4xl font-bold text-center mb-16 tracking-tight">Deepen Your Growth</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
@@ -382,52 +366,37 @@ export default function Home() {
                   className="relative group"
                   onClick={() => setIsExpanded(!isExpanded)}
                 >
-                  <motion.div
-                    layout
-                    initial={{ borderRadius: 24 }}
-                    animate={{ 
-                      height: isExpanded ? "auto" : "320px",
-                    }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
-                  >
+                  <div className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col h-[320px] ${isExpanded ? 'h-auto z-20' : 'z-10'}`}>
                     <CardHeader className="bg-primary/5 p-8 border-b border-primary/10">
-                      <motion.h4 layout="position" className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
+                      <h4 className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
                         {item.title}
-                      </motion.h4>
+                      </h4>
                     </CardHeader>
                     <CardContent className="p-8 flex-1 flex flex-col">
-                      <motion.p layout="position" className="text-muted-foreground text-lg leading-relaxed mb-6">
+                      <p className="text-muted-foreground text-lg leading-relaxed mb-6">
                         {item.desc}
-                      </motion.p>
+                      </p>
                       
-                      <AnimatePresence>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
-                              {item.details}
-                            </p>
-                            <Link href={item.href}>
-                              <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
-                                View Full Guide <ArrowRight className="w-5 h-5" />
-                              </Button>
-                            </Link>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      {isExpanded && (
+                        <div className="overflow-hidden">
+                          <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
+                            {item.details}
+                          </p>
+                          <Link href={item.href}>
+                            <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
+                              View Full Guide <ArrowRight className="w-5 h-5" />
+                            </Button>
+                          </Link>
+                        </div>
+                      )}
 
                       {!isExpanded && (
-                        <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
+                        <div className="mt-auto flex items-center text-primary font-medium">
                           {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </div>
                       )}
                     </CardContent>
-                  </motion.div>
+                  </div>
                 </div>
               );
             })}
@@ -471,4 +440,3 @@ export default function Home() {
     </div>
   );
 }
-
