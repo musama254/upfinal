@@ -6,6 +6,7 @@ import { useLanguage } from "@/hooks/use-language";
 import wellnessImage from "@assets/generated_images/mental_wellness_meditation_space.png";
 import { useTheme } from "@/hooks/use-theme";
 import { LanguageSelector } from "@/components/language-selector";
+import { motion } from "framer-motion";
 
 export default function Tips() {
   const { theme, setTheme } = useTheme();
@@ -100,28 +101,36 @@ export default function Tips() {
             {tipCategories.map((category, index) => {
               const Icon = category.icon;
               return (
-                <Link key={index} href={category.link}>
-                  <Card
-                    className="hover-elevate active-elevate-2 cursor-pointer h-full"
-                    data-testid={`tip-category-${index}`}
-                    style={{
-                      "--primary": category.color,
-                    } as React.CSSProperties}
-                  >
-                    <CardHeader className="pb-3">
-                      <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: `${category.color}20` }}>
-                        <Icon className="w-6 h-6" style={{ color: category.color }} />
-                      </div>
-                      <h4 className="text-lg font-semibold">{category.title}</h4>
-                    </CardHeader>
-                    <CardContent className="flex-1">
-                      <p className="text-muted-foreground mb-4">{category.description}</p>
-                      <Button variant="outline" size="sm" data-testid={`button-view-${index}`}>
-                        {t("readGuide")} →
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </Link>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                >
+                  <Link href={category.link}>
+                    <Card
+                      className="hover-elevate active-elevate-2 cursor-pointer h-full"
+                      data-testid={`tip-category-${index}`}
+                      style={{
+                        "--primary": category.color,
+                      } as React.CSSProperties}
+                    >
+                      <CardHeader className="pb-3">
+                        <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: `${category.color}20` }}>
+                          <Icon className="w-6 h-6" style={{ color: category.color }} />
+                        </div>
+                        <h4 className="text-lg font-semibold">{category.title}</h4>
+                      </CardHeader>
+                      <CardContent className="flex-1">
+                        <p className="text-muted-foreground mb-4">{category.description}</p>
+                        <Button variant="outline" size="sm" data-testid={`button-view-${index}`}>
+                          {t("readGuide")} →
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>
