@@ -246,13 +246,8 @@ export default function Home() {
             {motivations.map((item, index) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
                   className="flex"
                 >
                   <Card className="border-none shadow-sm hover:shadow-md transition-all bg-background w-full flex flex-col">
@@ -268,7 +263,7 @@ export default function Home() {
                       </p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -286,7 +281,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+            <div className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
                   <h4 className="text-2xl font-bold text-primary">{t("depressionTitle")}</h4>
@@ -308,7 +303,7 @@ export default function Home() {
               </Card>
             </motion.div>
 
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+            <div className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
                   <h4 className="text-2xl font-bold text-primary">{t("anxietyTitle")}</h4>
@@ -330,7 +325,7 @@ export default function Home() {
               </Card>
             </motion.div>
 
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
+            <div className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
                   <h4 className="text-2xl font-bold text-primary">{t("mentalHealthGeneral")}</h4>
