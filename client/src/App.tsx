@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { RandomMotivation } from "@/components/random-motivation";
 import Home from "@/pages/home";
 import LiftOthers from "@/pages/lift-others";
 import RealStruggle from "@/pages/real-struggle";
@@ -61,6 +62,7 @@ function App() {
           <Toaster />
           <Router />
           <ScrollToTop />
+          <RandomMotivation />
         </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
