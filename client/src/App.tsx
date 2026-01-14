@@ -6,7 +6,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/hooks/use-language";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollToTop } from "@/components/scroll-to-top";
-import { RandomMotivation } from "@/components/random-motivation";
 import { useAuth } from "@/hooks/use-auth";
 import AuthPage from "@/pages/auth-page";
 import Home from "@/pages/home";
@@ -44,9 +43,9 @@ function Router() {
       <motion.div
         key={location}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="page-transition-wrapper"
       >
         <Switch>
@@ -77,7 +76,6 @@ function App() {
           <Toaster />
           <Router />
           <ScrollToTop />
-          <RandomMotivation />
         </LanguageProvider>
       </TooltipProvider>
     </QueryClientProvider>
