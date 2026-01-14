@@ -12,6 +12,9 @@ import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
+import { useAuth } from "@/hooks/use-auth";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { LogOut } from "lucide-react";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
@@ -28,6 +31,8 @@ export default function Home() {
     }, 2000);
     return () => clearInterval(timer);
   }, []);
+
+  const { user, logout } = useAuth();
 
   const motivations = [
     {
@@ -146,6 +151,26 @@ export default function Home() {
               >
                 {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
               </Button>
+
+              {user && (
+                <div className="flex items-center gap-2 ml-2">
+                  <Avatar className="h-8 w-8 border border-primary/20">
+                    <AvatarImage src={user.profileImageUrl || ""} alt={user.firstName || "User"} />
+                    <AvatarFallback className="bg-primary/10 text-primary text-xs">
+                      {user.firstName?.charAt(0) || "U"}
+                    </AvatarFallback>
+                  </Avatar>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => logout()}
+                    data-testid="button-logout"
+                    title="Sign Out"
+                  >
+                    <LogOut className="h-5 w-5" />
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         </div>

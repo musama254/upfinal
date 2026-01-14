@@ -7,6 +7,8 @@ import { LanguageProvider } from "@/hooks/use-language";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { RandomMotivation } from "@/components/random-motivation";
+import { useAuth } from "@/hooks/use-auth";
+import AuthPage from "@/pages/auth-page";
 import Home from "@/pages/home";
 import LiftOthers from "@/pages/lift-others";
 import RealStruggle from "@/pages/real-struggle";
@@ -23,6 +25,19 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   const [location] = useLocation();
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <AuthPage />;
+  }
 
   return (
     <AnimatePresence mode="wait">

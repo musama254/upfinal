@@ -1,4 +1,5 @@
 import { z } from "zod";
+export * from "./models/auth";
 
 export const widgetTypes = ["metric", "bar", "line", "pie", "donut", "table"] as const;
 export type WidgetType = typeof widgetTypes[number];
