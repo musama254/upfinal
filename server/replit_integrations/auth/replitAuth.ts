@@ -94,7 +94,8 @@ export async function setupAuth(app: Express) {
         },
         verify
       );
-      passport.use(strategy);
+      // Passport.use will overwrite if we don't check, but we track locally too
+      passport.use(strategyName, strategy);
       registeredStrategies.add(strategyName);
     }
   };
