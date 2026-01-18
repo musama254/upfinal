@@ -94,7 +94,7 @@ export async function setupAuth(app: Express) {
         },
         verify
       );
-      // Passport.use will overwrite if we don't check, but we track locally too
+      // Explicitly register with the name and the instance
       passport.use(strategyName, strategy);
       registeredStrategies.add(strategyName);
     }
@@ -104,16 +104,18 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    ensureStrategy(req.hostname);
-    passport.authenticate(`replitauth:${req.hostname}`, {
+    const domain = req.headers['x-forwarded-host'] || req.hostname;
+    ensureStrategy(domain as string);
+    passport.authenticate(`replitauth:${domain}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    ensureStrategy(req.hostname);
-    passport.authenticate(`replitauth:${req.hostname}`, {
+    const domain = req.headers['x-forwarded-host'] || req.hostname;
+    ensureStrategy(domain as string);
+    passport.authenticate(`replitauth:${domain}`, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
     })(req, res, next);
