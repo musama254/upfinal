@@ -13,12 +13,15 @@ import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
+import { useAuth } from "@/hooks/use-auth";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { theme, setTheme } = useTheme();
+  const { user, logout } = useAuth();
 
   const { t } = useLanguage();
 
@@ -138,6 +141,28 @@ export default function Home() {
                   <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("quiz")}</span>
                 </Link>
               </div>
+
+              {user ? (
+                <div className="flex items-center gap-3 mr-2">
+                  <Avatar className="h-8 w-8 border border-primary/20">
+                    <AvatarImage src={user.profileImageUrl || ""} />
+                    <AvatarFallback>{user.firstName?.[0]}{user.lastName?.[0]}</AvatarFallback>
+                  </Avatar>
+                  <Button variant="ghost" size="sm" onClick={() => logout()} className="text-sm font-medium">
+                    Logout
+                  </Button>
+                </div>
+              ) : (
+                <Button 
+                  variant="default" 
+                  size="sm" 
+                  onClick={() => window.location.href = "/api/login"}
+                  className="mr-2"
+                >
+                  Login
+                </Button>
+              )}
+
               <Button
                 variant="ghost"
                 size="icon"
@@ -186,7 +211,7 @@ export default function Home() {
           </div>
           
           <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl cinematic-slide-up">
-            {t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">{t("heroSubtitle")}</span>
+            {user ? `Welcome back, ${user.firstName || 'friend'}` : t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">{t("heroSubtitle")}</span>
           </h2>
           
           <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
@@ -194,12 +219,23 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link href="/start-building">
-              <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
+            {user ? (
+              <Link href="/progress">
+                <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
+                  View My Progress
+                  <Target className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+            ) : (
+              <Button 
+                size="lg" 
+                onClick={() => window.location.href = "/api/login"}
+                className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all"
+              >
                 {t("startJourney")}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
-            </Link>
+            )}
             <Link href="/tips">
               <Button size="lg" variant="outline" className="min-h-14 px-8 text-lg font-medium bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 transition-all">
                 {t("exploreGuides")}

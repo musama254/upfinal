@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import multer from "multer";
 import { insertDashboardSchema, insertDataSourceSchema } from "@shared/schema";
 import OpenAI from "openai";
+import { setupAuth, registerAuthRoutes } from "./replit_integrations/auth";
 
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
@@ -13,6 +14,10 @@ const openai = new OpenAI({
 const upload = multer({ storage: multer.memoryStorage() });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication first
+  await setupAuth(app);
+  registerAuthRoutes(app);
+
   app.post("/api/analyze-progress", async (req, res) => {
     try {
       const { improvement } = req.body;

@@ -70,3 +70,5 @@ export const insertDashboardSchema = dashboardSchema.omit({ id: true });
 
 export type Dashboard = z.infer<typeof dashboardSchema>;
 export type InsertDashboard = z.infer<typeof insertDashboardSchema>;
+
+export * from "./models/auth";

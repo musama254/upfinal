@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/hooks/use-language";
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { RandomMotivation } from "@/components/random-motivation";
+import { useAuth } from "@/hooks/use-auth";
 import Home from "@/pages/home";
 import LiftOthers from "@/pages/lift-others";
 import RealStruggle from "@/pages/real-struggle";
@@ -23,7 +24,20 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   const [location] = useLocation();
+  const { user, isLoading } = useAuth();
 
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  // If user is not logged in, show the landing page (Home) 
+  // with a "Get Started" button that triggers /api/login
+  // The Home component already has this CTA.
+  
   return (
     <AnimatePresence mode="wait">
       <motion.div
