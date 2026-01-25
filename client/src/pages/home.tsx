@@ -218,7 +218,6 @@ export default function Home() {
             {t("heroDesc")}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
             {user ? (
               <Link href="/progress">
                 <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
@@ -241,7 +240,6 @@ export default function Home() {
                 {t("exploreGuides")}
               </Button>
             </Link>
-          </div>
         </div>
       </section>
 

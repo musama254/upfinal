@@ -84,7 +84,7 @@ export async function setupAuth(app: Express) {
   // Helper function to ensure strategy exists for a domain
   const ensureStrategy = (domain: string) => {
     // Standardize domain (remove protocol, port if present)
-    const host = domain.split(':')[0];
+    const host = domain.split(':')[0].toLowerCase();
     const strategyName = `replitauth:${host}`;
     
     if (!registeredStrategies.has(strategyName)) {
