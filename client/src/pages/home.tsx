@@ -218,6 +218,7 @@ export default function Home() {
             {t("heroDesc")}
           </p>
 
+          <div className="flex flex-col sm:flex-row gap-6 justify-center">
             {user ? (
               <Link href="/progress">
                 <Button size="lg" className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all">
@@ -226,20 +227,22 @@ export default function Home() {
                 </Button>
               </Link>
             ) : (
-              <Button 
-                size="lg" 
-                onClick={() => window.location.href = "/api/login"}
-                className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all"
-              >
-                {t("startJourney")}
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
+              <Link href="/tips">
+                <Button 
+                  size="lg" 
+                  className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all"
+                >
+                  {t("startJourney")}
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
             )}
-            <Link href="/tips">
+            <Link href="/quiz">
               <Button size="lg" variant="outline" className="min-h-14 px-8 text-lg font-medium bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 transition-all">
-                {t("exploreGuides")}
+                {t("quiz")}
               </Button>
             </Link>
+          </div>
         </div>
       </section>
 
