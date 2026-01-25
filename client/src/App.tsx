@@ -20,6 +20,9 @@ import TipsSystemicChallenges from "@/pages/tips-systemic";
 import StartBuilding from "@/pages/start-building";
 import Progress from "@/pages/progress";
 import Quiz from "@/pages/quiz";
+import Login from "@/pages/login";
+import Signup from "@/pages/signup";
+import Dashboard from "@/pages/dashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -50,6 +53,9 @@ function Router() {
       >
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/login" component={Login} />
+          <Route path="/signup" component={Signup} />
+          <Route path="/dashboard" component={Dashboard} />
           <Route path="/progress" component={Progress} />
           <Route path="/quiz" component={Quiz} />
           <Route path="/lift-others" component={LiftOthers} />

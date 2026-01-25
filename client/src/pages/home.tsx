@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft } from "lucide-react";
+import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft, LogIn, UserPlus } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
@@ -12,6 +12,7 @@ import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
+import { useAuth } from "@/hooks/use-auth";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
@@ -19,6 +20,7 @@ const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { theme, setTheme } = useTheme();
+  const { user, isAuthenticated } = useAuth();
 
   const { t } = useLanguage();
 
@@ -148,6 +150,29 @@ export default function Home() {
               >
                 {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
               </Button>
+              
+              {isAuthenticated ? (
+                <Link href="/dashboard">
+                  <Button variant="default" size="sm" className="gap-2" data-testid="button-dashboard">
+                    Dashboard
+                  </Button>
+                </Link>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link href="/login">
+                    <Button variant="ghost" size="sm" className="gap-1" data-testid="button-login">
+                      <LogIn className="h-4 w-4" />
+                      Login
+                    </Button>
+                  </Link>
+                  <Link href="/signup">
+                    <Button variant="default" size="sm" className="gap-1" data-testid="button-signup">
+                      <UserPlus className="h-4 w-4" />
+                      Sign Up
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
