@@ -87,20 +87,20 @@ export async function setupAuth(app: Express) {
     verify
   );
 
-  passport.use(strategy);
+  passport.use("replit-auth", strategy);
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    passport.authenticate("openid-client", {
+    passport.authenticate("replit-auth", {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    passport.authenticate("openid-client", {
+    passport.authenticate("replit-auth", {
       successReturnToOrRedirect: "/",
       failureRedirect: "/",
     })(req, res, next);
