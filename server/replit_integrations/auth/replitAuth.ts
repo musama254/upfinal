@@ -83,14 +83,17 @@ export async function setupAuth(app: Express) {
 
   // Helper function to ensure strategy exists for a domain
   const ensureStrategy = (domain: string) => {
-    const strategyName = `replitauth:${domain}`;
+    // Standardize domain (remove protocol, port if present)
+    const host = domain.split(':')[0];
+    const strategyName = `replitauth:${host}`;
+    
     if (!registeredStrategies.has(strategyName)) {
       const strategy = new Strategy(
         {
           name: strategyName,
           config,
           scope: "openid email profile offline_access",
-          callbackURL: `https://${domain}/api/callback`,
+          callbackURL: `https://${host}/api/callback`,
         },
         verify
       );
@@ -98,24 +101,25 @@ export async function setupAuth(app: Express) {
       passport.use(strategyName, strategy);
       registeredStrategies.add(strategyName);
     }
+    return strategyName;
   };
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    const domain = req.headers['x-forwarded-host'] || req.hostname;
-    ensureStrategy(domain as string);
-    passport.authenticate(`replitauth:${domain}`, {
+    const domain = (req.headers['x-forwarded-host'] || req.hostname) as string;
+    const strategyName = ensureStrategy(domain);
+    passport.authenticate(strategyName, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    const domain = req.headers['x-forwarded-host'] || req.hostname;
-    ensureStrategy(domain as string);
-    passport.authenticate(`replitauth:${domain}`, {
+    const domain = (req.headers['x-forwarded-host'] || req.hostname) as string;
+    const strategyName = ensureStrategy(domain);
+    passport.authenticate(strategyName, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
     })(req, res, next);
