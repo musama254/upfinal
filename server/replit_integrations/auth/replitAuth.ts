@@ -60,28 +60,6 @@ async function upsertUser(claims: any) {
   });
 }
 
-// Get the correct domain for callbacks
-function getCallbackDomain(req: any): string {
-  // Try x-forwarded-host first (most accurate for proxied requests)
-  const forwardedHost = req.headers['x-forwarded-host'] as string;
-  if (forwardedHost) {
-    const host = forwardedHost.split(':')[0].toLowerCase();
-    console.log(`[Auth] Using x-forwarded-host domain: ${host}`);
-    return host;
-  }
-  
-  // Use REPLIT_DEV_DOMAIN as fallback for Replit environment
-  if (process.env.REPLIT_DEV_DOMAIN) {
-    console.log(`[Auth] Using REPLIT_DEV_DOMAIN: ${process.env.REPLIT_DEV_DOMAIN}`);
-    return process.env.REPLIT_DEV_DOMAIN;
-  }
-  
-  // Final fallback to request hostname
-  const host = req.hostname.split(':')[0].toLowerCase();
-  console.log(`[Auth] Using req.hostname: ${host}`);
-  return host;
-}
-
 export async function setupAuth(app: Express) {
   app.set("trust proxy", 1);
   app.use(getSession());
@@ -100,57 +78,40 @@ export async function setupAuth(app: Express) {
     verified(null, user);
   };
 
-  // Keep track of registered strategies
-  const registeredStrategies = new Set<string>();
+  // Use a single strategy with dynamic callback URL resolution
+  const strategy = new Strategy(
+    {
+      config,
+      scope: "openid email profile offline_access",
+    },
+    verify
+  );
 
-  // Helper function to ensure strategy exists for a domain
-  const ensureStrategy = (domain: string) => {
-    const strategyName = `replitauth:${domain}`;
-    
-    if (!registeredStrategies.has(strategyName)) {
-      const strategy = new Strategy(
-        {
-          name: strategyName,
-          config,
-          scope: "openid email profile offline_access",
-          callbackURL: `https://${domain}/api/callback`,
-        },
-        verify
-      );
-      passport.use(strategyName, strategy);
-      registeredStrategies.add(strategyName);
-    }
-    return strategyName;
-  };
+  passport.use(strategy);
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    const domain = getCallbackDomain(req);
-    const strategyName = ensureStrategy(domain);
-    passport.authenticate(strategyName, {
+    passport.authenticate("openid-client", {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    const domain = getCallbackDomain(req);
-    const strategyName = ensureStrategy(domain);
-    passport.authenticate(strategyName, {
+    passport.authenticate("openid-client", {
       successReturnToOrRedirect: "/",
-      failureRedirect: "/api/login",
+      failureRedirect: "/",
     })(req, res, next);
   });
 
   app.get("/api/logout", (req, res) => {
-    const domain = getCallbackDomain(req);
     req.logout(() => {
       res.redirect(
         client.buildEndSessionUrl(config, {
           client_id: process.env.REPL_ID!,
-          post_logout_redirect_uri: `https://${domain}`,
+          post_logout_redirect_uri: `https://${process.env.REPLIT_DEV_DOMAIN || req.hostname}`,
         }).href
       );
     });
