@@ -73,6 +73,7 @@ export function useAuth() {
     signupError: signupMutation.error,
     isSigningUp: signupMutation.isPending,
     logout: logoutMutation.mutate,
+    logoutAsync: logoutMutation.mutateAsync,
     isLoggingOut: logoutMutation.isPending,
   };
 }

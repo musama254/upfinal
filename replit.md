@@ -125,9 +125,19 @@ Preferred communication style: Simple, everyday language.
 - Google Fonts: Inter (primary typography)
 - SF Mono (data/numeric display - referenced in CSS variables)
 
-**Session Management:**
-- Express session support configured (cookie-based)
-- Prepared for authentication integration
+**Authentication System:**
+- Custom username/password authentication (server/auth.ts)
+- Bcrypt password hashing (10 salt rounds)
+- Express session with PostgreSQL store (connect-pg-simple)
+- Session cookies with SameSite=lax, HttpOnly, 1-week expiry
+- Auth routes: POST /api/auth/signup, POST /api/auth/login, POST /api/auth/logout, GET /api/auth/me
+- Zod validation for signup (username min 3 chars, valid email, password min 6 chars)
+- useAuth hook (client/src/hooks/use-auth.ts) for React integration
+
+**Auth Pages:**
+- /login - Login with username/password, password visibility toggle
+- /signup - Create account with username, email, password, confirm password
+- /dashboard - Protected user dashboard with welcome message
 
 **File Upload:**
 - Multer with memory storage for CSV/JSON parsing

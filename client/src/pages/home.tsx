@@ -17,6 +17,72 @@ import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 const HERO_IMAGES = [heroImage1, heroImage2, heroImage3, heroImage4];
 
+interface ExpandableCardProps {
+  href: string;
+  title: string;
+  desc: string;
+  details: string;
+  t: (key: string) => string;
+}
+
+function ExpandableCard({ href, title, desc, details, t }: ExpandableCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
+  
+  return (
+    <div 
+      className="relative group"
+      onClick={() => setIsExpanded(!isExpanded)}
+    >
+      <motion.div
+        layout
+        initial={{ borderRadius: 24 }}
+        animate={{ 
+          height: isExpanded ? "auto" : "320px",
+        }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
+      >
+        <CardHeader className="bg-primary/5 p-8 border-b border-primary/10">
+          <motion.h4 layout="position" className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
+            {title}
+          </motion.h4>
+        </CardHeader>
+        <CardContent className="p-8 flex-1 flex flex-col">
+          <motion.p layout="position" className="text-muted-foreground text-lg leading-relaxed mb-6">
+            {desc}
+          </motion.p>
+          
+          <AnimatePresence>
+            {isExpanded && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
+                  {details}
+                </p>
+                <Link href={href}>
+                  <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
+                    View Full Guide <ArrowRight className="w-5 h-5" />
+                  </Button>
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {!isExpanded && (
+            <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
+              {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          )}
+        </CardContent>
+      </motion.div>
+    </div>
+  );
+}
+
 export default function Home() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const { theme, setTheme } = useTheme();
@@ -384,63 +450,16 @@ export default function Home() {
                 desc: t("contactUsDesc"),
                 details: "We're here to listen. Whether you need support, want to collaborate, or simply wish to share your progress, our doors are always open to you."
               }
-            ].map((item, i) => {
-              const [isExpanded, setIsExpanded] = useState(false);
-              return (
-                <div 
-                  key={i}
-                  className="relative group"
-                  onClick={() => setIsExpanded(!isExpanded)}
-                >
-                  <motion.div
-                    layout
-                    initial={{ borderRadius: 24 }}
-                    animate={{ 
-                      height: isExpanded ? "auto" : "320px",
-                    }}
-                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
-                  >
-                    <CardHeader className="bg-primary/5 p-8 border-b border-primary/10">
-                      <motion.h4 layout="position" className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
-                        {item.title}
-                      </motion.h4>
-                    </CardHeader>
-                    <CardContent className="p-8 flex-1 flex flex-col">
-                      <motion.p layout="position" className="text-muted-foreground text-lg leading-relaxed mb-6">
-                        {item.desc}
-                      </motion.p>
-                      
-                      <AnimatePresence>
-                        {isExpanded && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
-                              {item.details}
-                            </p>
-                            <Link href={item.href}>
-                              <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
-                                View Full Guide <ArrowRight className="w-5 h-5" />
-                              </Button>
-                            </Link>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-
-                      {!isExpanded && (
-                        <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
-                          {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      )}
-                    </CardContent>
-                  </motion.div>
-                </div>
-              );
-            })}
+            ].map((item, i) => (
+              <ExpandableCard
+                key={i}
+                href={item.href}
+                title={item.title}
+                desc={item.desc}
+                details={item.details}
+                t={t}
+              />
+            ))}
           </div>
         </div>
       </section>

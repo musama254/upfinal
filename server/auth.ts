@@ -14,26 +14,33 @@ declare module "express-session" {
 }
 
 export function setupCustomAuth(app: Express) {
-  const sessionTtl = 7 * 24 * 60 * 60 * 1000; // 1 week
+  if (!process.env.SESSION_SECRET) {
+    throw new Error("SESSION_SECRET must be set");
+  }
+  
+  const sessionTtlMs = 7 * 24 * 60 * 60 * 1000; // 1 week in milliseconds for cookie
+  const sessionTtlSec = 7 * 24 * 60 * 60; // 1 week in seconds for pg-store
+  
   const pgStore = connectPg(session);
   const sessionStore = new pgStore({
     conString: process.env.DATABASE_URL,
     createTableIfMissing: false,
-    ttl: sessionTtl,
+    ttl: sessionTtlSec,
     tableName: "sessions",
   });
 
   app.set("trust proxy", 1);
   app.use(
     session({
-      secret: process.env.SESSION_SECRET!,
+      secret: process.env.SESSION_SECRET,
       store: sessionStore,
       resave: false,
       saveUninitialized: false,
       cookie: {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
-        maxAge: sessionTtl,
+        sameSite: "lax",
+        maxAge: sessionTtlMs,
       },
     })
   );

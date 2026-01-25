@@ -20,7 +20,7 @@ import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 export default function Dashboard() {
   const [, setLocation] = useLocation();
-  const { user, isLoading, logout, isAuthenticated, isLoggingOut } = useAuth();
+  const { user, isLoading, logoutAsync, isAuthenticated, isLoggingOut } = useAuth();
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
 
@@ -30,8 +30,12 @@ export default function Dashboard() {
     }
   }, [isLoading, isAuthenticated, setLocation]);
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    try {
+      await logoutAsync();
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
     setLocation("/");
   };
 
