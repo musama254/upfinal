@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
-import { Eye, EyeOff, ArrowLeft, LogIn } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, LogIn, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
@@ -15,6 +16,7 @@ export default function Login() {
   const { login, isLoggingIn } = useAuth();
   const { toast } = useToast();
   const { t } = useLanguage();
+  const { theme, setTheme } = useTheme();
   
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -46,13 +48,21 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md">
-        <div className="flex items-center justify-center mb-8">
+        <div className="flex items-center justify-between mb-8">
           <Link href="/">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Button>
           </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+            data-testid="button-theme-toggle"
+          >
+            {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+          </Button>
         </div>
         
         <Card className="shadow-lg">
