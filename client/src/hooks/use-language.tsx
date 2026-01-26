@@ -10,6 +10,7 @@ interface Translations {
 
 export const translations: Translations = {
   home: { en: "Home", zh: "首页", es: "Inicio" },
+  wellnessTools: { en: "Wellness Tools", zh: "健康工具", es: "Herramientas de bienestar" },
   guides: { en: "Guides", zh: "指南", es: "Guías" },
   progress: { en: "Progress", zh: "进度", es: "Progreso" },
   quiz: { en: "Quiz", zh: "测试", es: "Cuestionario" },

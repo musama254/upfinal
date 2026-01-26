@@ -16,6 +16,9 @@ import {
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
+import { BreathingExercise } from "@/components/breathing-exercise";
+import { MoodTracker } from "@/components/mood-tracker";
+import { AffirmationGenerator } from "@/components/affirmation-generator";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 export default function Dashboard() {
@@ -178,6 +181,14 @@ export default function Dashboard() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Interactive Wellness Tools */}
+        <h2 className="text-2xl font-bold mb-6">{t("wellnessTools")}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <MoodTracker />
+          <BreathingExercise />
+          <AffirmationGenerator />
         </div>
 
         {/* Quick Actions */}
