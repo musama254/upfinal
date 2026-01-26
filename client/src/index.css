@@ -2,6 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Smooth scrolling and global transitions */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Page transition wrapper */
+.page-transition-wrapper {
+  will-change: opacity, transform;
+}
+
+/* Smooth transitions for interactive elements */
+a, button, [role="button"] {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Improved focus states */
+:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  transition: outline-offset 0.15s ease;
+}
+
+/* Smooth loading spinner */
+@keyframes smooth-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner {
+  animation: smooth-spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* LIGHT MODE - Uplifting warmth theme */
 :root {
   --button-outline: rgba(0,0,0, .10);

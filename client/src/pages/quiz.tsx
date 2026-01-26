@@ -54,148 +54,148 @@ const floatVariants = {
   }
 };
 
-const EASY_QUESTIONS = [
+const getEasyQuestions = (t: (key: string) => string) => [
   {
-    question: "What is self-care?",
-    options: ["Ignoring your needs", "Taking care of your physical and mental health", "Only exercising", "Working overtime"],
+    question: t("easyQ1"),
+    options: [t("easyQ1o1"), t("easyQ1o2"), t("easyQ1o3"), t("easyQ1o4")],
     correct: 1
   },
   {
-    question: "Which activity can help reduce stress?",
-    options: ["Deep breathing", "Skipping meals", "Staying up all night", "Avoiding friends"],
+    question: t("easyQ2"),
+    options: [t("easyQ2o1"), t("easyQ2o2"), t("easyQ2o3"), t("easyQ2o4")],
     correct: 0
   },
   {
-    question: "How many hours of sleep do adults typically need?",
-    options: ["3-4 hours", "7-9 hours", "12-14 hours", "4-5 hours"],
+    question: t("easyQ3"),
+    options: [t("easyQ3o1"), t("easyQ3o2"), t("easyQ3o3"), t("easyQ3o4")],
     correct: 1
   },
   {
-    question: "What is a healthy way to express emotions?",
-    options: ["Bottling them up", "Talking to someone you trust", "Ignoring them", "Getting angry at others"],
+    question: t("easyQ4"),
+    options: [t("easyQ4o1"), t("easyQ4o2"), t("easyQ4o3"), t("easyQ4o4")],
     correct: 1
   },
   {
-    question: "Which can improve your mood?",
-    options: ["Physical exercise", "Isolation", "Skipping breakfast", "Watching TV all day"],
+    question: t("easyQ5"),
+    options: [t("easyQ5o1"), t("easyQ5o2"), t("easyQ5o3"), t("easyQ5o4")],
     correct: 0
   }
 ];
 
-const MEDIUM_QUESTIONS = [
+const getMediumQuestions = (t: (key: string) => string) => [
   {
-    question: "What is mindfulness?",
-    options: ["Worrying about the future", "Being fully present in the moment", "Thinking about the past", "Multitasking"],
+    question: t("medQ1"),
+    options: [t("medQ1o1"), t("medQ1o2"), t("medQ1o3"), t("medQ1o4")],
     correct: 1
   },
   {
-    question: "Which is a sign of burnout?",
-    options: ["Feeling energized", "Emotional exhaustion and cynicism", "Increased productivity", "Better sleep"],
+    question: t("medQ2"),
+    options: [t("medQ2o1"), t("medQ2o2"), t("medQ2o3"), t("medQ2o4")],
     correct: 1
   },
   {
-    question: "What is cognitive behavioral therapy (CBT) based on?",
-    options: ["Dreams", "Connection between thoughts, feelings, and behaviors", "Physical exercise only", "Medication only"],
+    question: t("medQ3"),
+    options: [t("medQ3o1"), t("medQ3o2"), t("medQ3o3"), t("medQ3o4")],
     correct: 1
   },
   {
-    question: "Which hormone is associated with stress?",
-    options: ["Dopamine", "Serotonin", "Cortisol", "Melatonin"],
+    question: t("medQ4"),
+    options: [t("medQ4o1"), t("medQ4o2"), t("medQ4o3"), t("medQ4o4")],
     correct: 2
   },
   {
-    question: "What is emotional intelligence?",
-    options: ["IQ score", "Ability to recognize and manage emotions", "Being always happy", "Avoiding conflict"],
+    question: t("medQ5"),
+    options: [t("medQ5o1"), t("medQ5o2"), t("medQ5o3"), t("medQ5o4")],
     correct: 1
   },
   {
-    question: "Which practice can help build resilience?",
-    options: ["Avoiding all challenges", "Practicing gratitude", "Perfectionism", "Isolation"],
+    question: t("medQ6"),
+    options: [t("medQ6o1"), t("medQ6o2"), t("medQ6o3"), t("medQ6o4")],
     correct: 1
   },
   {
-    question: "What is the 'fight or flight' response?",
-    options: ["A relaxation technique", "Body's stress response to danger", "A type of therapy", "A sleep disorder"],
+    question: t("medQ7"),
+    options: [t("medQ7o1"), t("medQ7o2"), t("medQ7o3"), t("medQ7o4")],
     correct: 1
   }
 ];
 
-const HARD_QUESTIONS = [
+const getHardQuestions = (t: (key: string) => string) => [
   {
-    question: "What is neuroplasticity?",
-    options: ["Brain's inability to change", "Brain's ability to reorganize and form new connections", "A mental disorder", "A type of medication"],
+    question: t("hardQ1"),
+    options: [t("hardQ1o1"), t("hardQ1o2"), t("hardQ1o3"), t("hardQ1o4")],
     correct: 1
   },
   {
-    question: "Which neurotransmitter is often called the 'feel-good' chemical?",
-    options: ["Cortisol", "Adrenaline", "Dopamine", "Glutamate"],
+    question: t("hardQ2"),
+    options: [t("hardQ2o1"), t("hardQ2o2"), t("hardQ2o3"), t("hardQ2o4")],
     correct: 2
   },
   {
-    question: "What is the difference between anxiety and anxiety disorder?",
-    options: ["There is no difference", "Disorder involves persistent, excessive worry affecting daily life", "Anxiety is always a disorder", "Disorder is less severe"],
+    question: t("hardQ3"),
+    options: [t("hardQ3o1"), t("hardQ3o2"), t("hardQ3o3"), t("hardQ3o4")],
     correct: 1
   },
   {
-    question: "What is dialectical behavior therapy (DBT) primarily used for?",
-    options: ["Sleep disorders only", "Borderline personality disorder and emotion regulation", "Physical injuries", "Memory improvement"],
+    question: t("hardQ4"),
+    options: [t("hardQ4o1"), t("hardQ4o2"), t("hardQ4o3"), t("hardQ4o4")],
     correct: 1
   },
   {
-    question: "Which brain region is primarily associated with emotional processing?",
-    options: ["Cerebellum", "Amygdala", "Brain stem", "Motor cortex"],
+    question: t("hardQ5"),
+    options: [t("hardQ5o1"), t("hardQ5o2"), t("hardQ5o3"), t("hardQ5o4")],
     correct: 1
   },
   {
-    question: "What is 'maladaptive coping'?",
-    options: ["Healthy stress management", "Coping strategies that provide short-term relief but long-term harm", "Exercise routine", "Professional therapy"],
+    question: t("hardQ6"),
+    options: [t("hardQ6o1"), t("hardQ6o2"), t("hardQ6o3"), t("hardQ6o4")],
     correct: 1
   },
   {
-    question: "What is the window of tolerance in trauma therapy?",
-    options: ["Time limit for sessions", "Optimal zone of arousal where emotions can be managed", "A medication dosage", "Amount of sleep needed"],
+    question: t("hardQ7"),
+    options: [t("hardQ7o1"), t("hardQ7o2"), t("hardQ7o3"), t("hardQ7o4")],
     correct: 1
   },
   {
-    question: "Which attachment style is associated with inconsistent caregiving?",
-    options: ["Secure", "Avoidant", "Anxious-ambivalent", "None of these"],
+    question: t("hardQ8"),
+    options: [t("hardQ8o1"), t("hardQ8o2"), t("hardQ8o3"), t("hardQ8o4")],
     correct: 2
   },
   {
-    question: "What is 'rumination' in psychology?",
-    options: ["Positive thinking", "Repetitively focusing on distressing thoughts", "A relaxation technique", "Problem-solving"],
+    question: t("hardQ9"),
+    options: [t("hardQ9o1"), t("hardQ9o2"), t("hardQ9o3"), t("hardQ9o4")],
     correct: 1
   },
   {
-    question: "What is the biopsychosocial model of mental health?",
-    options: ["Only biological factors matter", "Mental health is influenced by biological, psychological, and social factors", "Only social factors matter", "Only psychological factors matter"],
+    question: t("hardQ10"),
+    options: [t("hardQ10o1"), t("hardQ10o2"), t("hardQ10o3"), t("hardQ10o4")],
     correct: 1
   }
 ];
 
-const getQuestionsByDifficulty = (difficulty: Difficulty) => {
+const getQuestionsByDifficulty = (difficulty: Difficulty, t: (key: string) => string) => {
   switch (difficulty) {
     case "easy":
-      return EASY_QUESTIONS;
+      return getEasyQuestions(t);
     case "medium":
-      return MEDIUM_QUESTIONS;
+      return getMediumQuestions(t);
     case "hard":
-      return HARD_QUESTIONS;
+      return getHardQuestions(t);
     default:
-      return MEDIUM_QUESTIONS;
+      return getMediumQuestions(t);
   }
 };
 
-const getDifficultyInfo = (difficulty: Difficulty) => {
+const getDifficultyInfo = (difficulty: Difficulty, t: (key: string) => string) => {
   switch (difficulty) {
     case "easy":
-      return { label: "Easy", questions: 5, icon: Zap, color: "text-green-500", bgColor: "bg-green-500/10" };
+      return { label: t("easy"), questions: 5, icon: Zap, color: "text-green-500", bgColor: "bg-green-500/10", desc: t("basicSelfCare") };
     case "medium":
-      return { label: "Medium", questions: 7, icon: Brain, color: "text-amber-500", bgColor: "bg-amber-500/10" };
+      return { label: t("medium"), questions: 7, icon: Brain, color: "text-amber-500", bgColor: "bg-amber-500/10", desc: t("cbtBurnout") };
     case "hard":
-      return { label: "Hard", questions: 10, icon: Rocket, color: "text-red-500", bgColor: "bg-red-500/10" };
+      return { label: t("hard"), questions: 10, icon: Rocket, color: "text-red-500", bgColor: "bg-red-500/10", desc: t("advancedPsych") };
     default:
-      return { label: "", questions: 0, icon: Brain, color: "", bgColor: "" };
+      return { label: "", questions: 0, icon: Brain, color: "", bgColor: "", desc: "" };
   }
 };
 
@@ -264,7 +264,7 @@ export default function Quiz() {
   const [isNewRecord, setIsNewRecord] = useState(false);
   const [showQuitDialog, setShowQuitDialog] = useState(false);
 
-  const questions = difficulty ? getQuestionsByDifficulty(difficulty) : [];
+  const questions = difficulty ? getQuestionsByDifficulty(difficulty, t) : [];
 
   useEffect(() => {
     setPersonalBestState(getPersonalBest());
@@ -382,7 +382,7 @@ export default function Quiz() {
               transition={{ delay: 0.3 }}
               data-testid="text-difficulty-title"
             >
-              Choose Your Challenge
+              {t("chooseChallenge")}
             </motion.h1>
             <motion.p 
               className="text-muted-foreground"
@@ -391,7 +391,7 @@ export default function Quiz() {
               transition={{ delay: 0.4 }}
               data-testid="text-difficulty-subtitle"
             >
-              Select a difficulty level to test your mental wellness knowledge
+              {t("selectDifficulty")}
             </motion.p>
           </motion.div>
 
@@ -402,7 +402,7 @@ export default function Quiz() {
             animate="visible"
           >
             {(["easy", "medium", "hard"] as const).map((level) => {
-              const info = getDifficultyInfo(level);
+              const info = getDifficultyInfo(level, t);
               const Icon = info.icon;
               return (
                 <motion.div key={level} variants={itemVariants}>
@@ -418,7 +418,7 @@ export default function Quiz() {
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold">{info.label}</h3>
-                      <p className="text-muted-foreground text-sm">{info.questions} questions</p>
+                      <p className="text-muted-foreground text-sm">{info.questions} {t("questions")}</p>
                     </div>
                     <ArrowRight className="w-5 h-5 text-muted-foreground" />
                   </motion.button>
@@ -436,7 +436,7 @@ export default function Quiz() {
             <Link href="/">
               <Button variant="ghost" className="gap-2" data-testid="link-back-home">
                 <ArrowRight className="w-4 h-4 rotate-180" />
-                Back to Home
+                {t("backHome")}
               </Button>
             </Link>
           </motion.div>
@@ -523,7 +523,7 @@ export default function Quiz() {
                 >
                   <span className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-bold">
                     <Star className="w-4 h-4" />
-                    NEW PERSONAL BEST!
+                    {t("newPersonalBest")}
                     <Star className="w-4 h-4" />
                   </span>
                 </motion.div>
@@ -545,11 +545,11 @@ export default function Quiz() {
               >
                 <div className="flex items-center gap-2 text-muted-foreground" data-testid="text-personal-best">
                   <Trophy className="w-5 h-5 text-amber-500" />
-                  <span className="text-sm">Best: <span className="font-bold text-foreground">{personalBest}/{questions.length}</span></span>
+                  <span className="text-sm">{t("personalBest")}: <span className="font-bold text-foreground">{personalBest}/{questions.length}</span></span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground" data-testid="text-max-streak">
                   <Flame className="w-5 h-5 text-orange-500" />
-                  <span className="text-sm">Max Streak: <span className="font-bold text-foreground">{maxStreak}</span></span>
+                  <span className="text-sm">{t("streak")}: <span className="font-bold text-foreground">{maxStreak}</span></span>
                 </div>
               </motion.div>
 
@@ -696,19 +696,19 @@ export default function Quiz() {
         <AlertDialog open={showQuitDialog} onOpenChange={setShowQuitDialog}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Quit Quiz?</AlertDialogTitle>
+              <AlertDialogTitle>{t("quitQuiz")}?</AlertDialogTitle>
               <AlertDialogDescription>
-                Are you sure you want to quit? Your progress will be lost and you'll return to the difficulty selection.
+                {t("quitConfirm")}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel data-testid="button-cancel-quit">Continue Quiz</AlertDialogCancel>
+              <AlertDialogCancel data-testid="button-cancel-quit">{t("stay")}</AlertDialogCancel>
               <AlertDialogAction 
                 onClick={quitQuiz}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                 data-testid="button-confirm-quit"
               >
-                Quit Quiz
+                {t("quit")}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

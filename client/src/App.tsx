@@ -31,24 +31,61 @@ function Router() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.3 }}
+          className="flex flex-col items-center gap-4"
+        >
+          <div className="loading-spinner rounded-full h-12 w-12 border-3 border-primary/20 border-t-primary"></div>
+          <motion.span 
+            className="text-muted-foreground text-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            Loading...
+          </motion.span>
+        </motion.div>
       </div>
     );
   }
 
-  // If user is not logged in, show the landing page (Home) 
-  // with a "Get Started" button that triggers /api/login
-  // The Home component already has this CTA.
+  // Page transition variants for smooth animations
+  const pageVariants = {
+    initial: { 
+      opacity: 0, 
+      y: 8,
+      scale: 0.99
+    },
+    animate: { 
+      opacity: 1, 
+      y: 0,
+      scale: 1
+    },
+    exit: { 
+      opacity: 0, 
+      y: -8,
+      scale: 0.99
+    }
+  };
+
+  const pageTransition = {
+    type: "tween",
+    ease: [0.25, 0.46, 0.45, 0.94],
+    duration: 0.3
+  };
   
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={location}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -20 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
+        variants={pageVariants}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        transition={pageTransition}
         className="page-transition-wrapper"
       >
         <Switch>
