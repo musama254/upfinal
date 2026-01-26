@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, XCircle, ArrowRight, RefreshCcw, Moon, Sun, Sparkles } from "lucide-react";
+import { CheckCircle2, XCircle, ArrowRight, RefreshCcw, Moon, Sun, Sparkles, Flame, Trophy, Star } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { useTheme } from "@/hooks/use-theme";
 import { LanguageSelector } from "@/components/language-selector";
+import confetti from "canvas-confetti";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -94,6 +95,56 @@ const QUIZ_QUESTIONS = (t: any) => [
   }
 ];
 
+const PERSONAL_BEST_KEY = "uplifterra_quiz_personal_best";
+
+function getPersonalBest(): number {
+  try {
+    if (typeof window === "undefined") return 0;
+    const stored = localStorage.getItem(PERSONAL_BEST_KEY);
+    if (!stored) return 0;
+    const parsed = parseInt(stored, 10);
+    return isNaN(parsed) ? 0 : parsed;
+  } catch {
+    return 0;
+  }
+}
+
+function setPersonalBest(score: number) {
+  try {
+    localStorage.setItem(PERSONAL_BEST_KEY, score.toString());
+  } catch {
+    // localStorage not available
+  }
+}
+
+function triggerConfetti() {
+  const duration = 3000;
+  const end = Date.now() + duration;
+  
+  const colors = ['#f97316', '#fbbf24', '#fb923c', '#fcd34d'];
+  
+  (function frame() {
+    confetti({
+      particleCount: 4,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 },
+      colors: colors
+    });
+    confetti({
+      particleCount: 4,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 },
+      colors: colors
+    });
+    
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  }());
+}
+
 export default function Quiz() {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
@@ -103,6 +154,27 @@ export default function Quiz() {
   const [showResult, setShowResult] = useState(false);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const [maxStreak, setMaxStreak] = useState(0);
+  const [personalBest, setPersonalBestState] = useState(0);
+  const [isNewRecord, setIsNewRecord] = useState(false);
+
+  useEffect(() => {
+    setPersonalBestState(getPersonalBest());
+  }, []);
+
+  useEffect(() => {
+    if (showResult) {
+      if (score > personalBest) {
+        setPersonalBest(score);
+        setPersonalBestState(score);
+        setIsNewRecord(true);
+      }
+      if (score === questions.length) {
+        triggerConfetti();
+      }
+    }
+  }, [showResult, score, personalBest, questions.length]);
 
   const handleOptionClick = (index: number) => {
     if (isAnswered) return;
@@ -110,6 +182,13 @@ export default function Quiz() {
     setIsAnswered(true);
     if (index === questions[currentStep].correct) {
       setScore(score + 1);
+      const newStreak = streak + 1;
+      setStreak(newStreak);
+      if (newStreak > maxStreak) {
+        setMaxStreak(newStreak);
+      }
+    } else {
+      setStreak(0);
     }
   };
 
@@ -129,6 +208,9 @@ export default function Quiz() {
     setShowResult(false);
     setSelectedOption(null);
     setIsAnswered(false);
+    setStreak(0);
+    setMaxStreak(0);
+    setIsNewRecord(false);
   };
 
   if (showResult) {
@@ -199,6 +281,21 @@ export default function Quiz() {
               </motion.div>
             </CardHeader>
             <CardContent className="p-8 text-center">
+              {isNewRecord && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3, type: "spring" }}
+                  className="mb-4"
+                  data-testid="badge-new-record"
+                >
+                  <span className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+                    <Star className="w-4 h-4" />
+                    NEW PERSONAL BEST!
+                    <Star className="w-4 h-4" />
+                  </span>
+                </motion.div>
+              )}
               <motion.div 
                 className="text-6xl font-bold text-primary mb-4"
                 initial={{ scale: 0 }}
@@ -207,6 +304,23 @@ export default function Quiz() {
               >
                 {score}/{questions.length}
               </motion.div>
+              
+              <motion.div 
+                className="flex justify-center gap-6 mb-6"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <div className="flex items-center gap-2 text-muted-foreground" data-testid="text-personal-best">
+                  <Trophy className="w-5 h-5 text-amber-500" />
+                  <span className="text-sm">Best: <span className="font-bold text-foreground">{personalBest}/{questions.length}</span></span>
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground" data-testid="text-max-streak">
+                  <Flame className="w-5 h-5 text-orange-500" />
+                  <span className="text-sm">Max Streak: <span className="font-bold text-foreground">{maxStreak}</span></span>
+                </div>
+              </motion.div>
+
               <motion.p 
                 className="text-muted-foreground text-lg mb-8 italic"
                 initial={{ opacity: 0 }}
@@ -214,7 +328,8 @@ export default function Quiz() {
                 transition={{ delay: 0.7 }}
               >
                 {score === questions.length ? "Incredible! You truly understand the essence of growth." : 
-                 score >= 3 ? "Great job! You're well on your journey." : 
+                 score >= 7 ? "Great job! You're well on your journey." : 
+                 score >= 4 ? "Good effort! Keep learning and growing." :
                  "Every step is a learning opportunity. Keep exploring!"}
               </motion.p>
               <motion.div 
@@ -294,6 +409,27 @@ export default function Quiz() {
             </motion.h2>
           </div>
           <div className="flex items-center gap-4">
+            <AnimatePresence mode="wait">
+              {streak > 0 && (
+                <motion.div
+                  key={`streak-${streak}`}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  className="flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-3 py-1.5 rounded-full"
+                  data-testid="streak-counter"
+                >
+                  <motion.div
+                    animate={{ rotate: [0, -10, 10, 0] }}
+                    transition={{ duration: 0.5, repeat: Infinity, repeatDelay: 1 }}
+                  >
+                    <Flame className="w-4 h-4" />
+                  </motion.div>
+                  <span className="text-sm font-bold">{streak}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
             <LanguageSelector />
             <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.3 }}>
               <Button
