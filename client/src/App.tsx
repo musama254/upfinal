@@ -116,8 +116,17 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <LanguageProvider>
+          <a 
+            href="#main-content" 
+            className="skip-link"
+            data-testid="link-skip-to-content"
+          >
+            Skip to main content
+          </a>
+          <div id="main-content" tabIndex={-1}>
+            <Router />
+          </div>
           <Toaster />
-          <Router />
           <ScrollToTop />
           <RandomMotivation />
         </LanguageProvider>

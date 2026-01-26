@@ -39,6 +39,43 @@ a, button, [role="button"] {
   animation: smooth-spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .page-transition-wrapper {
+    will-change: auto;
+  }
+  
+  .loading-spinner {
+    animation: none;
+    border-style: dotted;
+  }
+}
+
+/* Skip to content link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 8px 16px;
+  z-index: 100;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 /* LIGHT MODE - Uplifting warmth theme */
 :root {
   --button-outline: rgba(0,0,0, .10);
