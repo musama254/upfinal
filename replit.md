@@ -34,6 +34,12 @@ Preferred communication style: Simple, everyday language.
 - Custom hooks for mobile detection (`useIsMobile`) and toast notifications
 - Path aliases (@/, @shared/, @assets/) for clean imports
 
+**Accessibility Features:**
+- Reduced motion support via `useReducedMotion` hook (respects system preferences and responds to changes)
+- Skip-to-content link for keyboard navigation
+- Lazy loading images with `LazyImage` component using intersection observer
+- CSS-level reduced motion fallbacks for all animations and transitions
+
 **Visualization Library:**
 - Recharts for all chart widgets (bar, line, pie, donut)
 - React Grid Layout for drag-and-drop dashboard canvas
