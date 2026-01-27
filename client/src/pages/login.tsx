@@ -46,7 +46,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4 overflow-x-hidden">
       <div className="w-full max-w-md">
         <div className="flex items-center justify-between mb-8">
           <Link href="/">

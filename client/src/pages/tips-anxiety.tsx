@@ -32,7 +32,7 @@ export default function TipsAnxiety() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(45, 93%, 47%)",
       "--muted": "hsl(45, 93%, 95%)",
     } as React.CSSProperties}>

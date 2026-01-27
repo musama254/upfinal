@@ -57,7 +57,7 @@ export default function LiftOthers() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(142, 76%, 36%)",
       "--muted": "hsl(142, 76%, 95%)",
     } as React.CSSProperties}>

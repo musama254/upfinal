@@ -66,7 +66,7 @@ export default function Contact() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(280, 85%, 55%)",
       "--muted": "hsl(280, 85%, 95%)",
     } as React.CSSProperties}>

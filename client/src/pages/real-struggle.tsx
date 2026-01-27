@@ -41,7 +41,7 @@ export default function RealStruggle() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(34, 95%, 52%)",
       "--muted": "hsl(34, 95%, 95%)",
     } as React.CSSProperties}>

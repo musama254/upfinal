@@ -32,7 +32,7 @@ export default function TipsSystemicChallenges() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(3, 90%, 52%)",
       "--muted": "hsl(3, 90%, 95%)",
     } as React.CSSProperties}>

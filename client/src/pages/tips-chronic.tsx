@@ -32,7 +32,7 @@ export default function TipsChronicMental() {
   ];
 
   return (
-    <div className="min-h-screen bg-background" style={{
+    <div className="min-h-screen bg-background overflow-x-hidden" style={{
       "--primary": "hsl(186, 100%, 42%)",
       "--muted": "hsl(186, 100%, 95%)",
     } as React.CSSProperties}>
