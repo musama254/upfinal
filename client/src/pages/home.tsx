@@ -260,7 +260,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative h-[85vh] flex items-center overflow-hidden">
+      <section className="relative h-[70vh] sm:h-[85vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0 transition-opacity duration-1000">
           {HERO_IMAGES.map((img, idx) => (
             <img
@@ -274,8 +274,8 @@ export default function Home() {
           ))}
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
           
-          {/* Brand Overlay */}
-          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
+          {/* Brand Overlay - hidden on mobile */}
+          <div className="hidden sm:block absolute top-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -288,31 +288,31 @@ export default function Home() {
         </div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
+          <div className="mb-4 sm:mb-6 inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20">
             <Heart className="w-4 h-4 text-primary-foreground" />
-            <span className="text-sm font-medium">Elevate Together</span>
+            <span className="text-xs sm:text-sm font-medium">Elevate Together</span>
           </div>
           
-          <h2 className="text-5xl md:text-8xl font-black mb-8 leading-[0.9] tracking-tighter drop-shadow-2xl cinematic-slide-up">
-            {t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-[12px]">{t("heroSubtitle")}</span>
+          <h2 className="text-3xl sm:text-5xl md:text-8xl font-black mb-4 sm:mb-8 leading-[0.95] tracking-tighter drop-shadow-2xl cinematic-slide-up">
+            {t("heroTitle")} <span className="text-primary-foreground italic underline decoration-primary/30 underline-offset-4 sm:underline-offset-[12px]">{t("heroSubtitle")}</span>
           </h2>
           
-          <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
+          <p className="text-base sm:text-xl md:text-2xl text-white/80 mb-8 sm:mb-12 max-w-2xl mx-auto font-light leading-relaxed tracking-wide cinematic-fade-in [animation-delay:0.4s]">
             {t("heroDesc")}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center px-4 sm:px-0">
             <Link href="/tips">
               <Button 
                 size="lg" 
-                className="min-h-14 px-8 text-lg font-medium shadow-lg hover:shadow-xl transition-all"
+                className="w-full sm:w-auto min-h-12 sm:min-h-14 px-6 sm:px-8 text-base sm:text-lg font-medium shadow-lg"
               >
                 {t("startJourney")}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </Link>
             <Link href="/quiz">
-              <Button size="lg" variant="outline" className="min-h-14 px-8 text-lg font-medium bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 transition-all">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto min-h-12 sm:min-h-14 px-6 sm:px-8 text-base sm:text-lg font-medium bg-white/10 backdrop-blur-md border-white/30 text-white">
                 {t("quiz")}
               </Button>
             </Link>
@@ -321,14 +321,14 @@ export default function Home() {
       </section>
 
       {/* Motivation Cards */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24 bg-muted/30">
+      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24 bg-muted/30">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20">
-            <h3 className="text-4xl font-bold mb-4 tracking-tight">{t("coreValues")}</h3>
-            <p className="text-muted-foreground text-xl font-light">The foundation of personal and collective growth</p>
+          <div className="text-center mb-10 sm:mb-20">
+            <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 tracking-tight">{t("coreValues")}</h3>
+            <p className="text-muted-foreground text-base sm:text-xl font-light">The foundation of personal and collective growth</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
             {motivations.map((item, index) => {
               const Icon = item.icon;
               return (
@@ -362,16 +362,16 @@ export default function Home() {
       </section>
 
       {/* Mental Health Information Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24 bg-background">
+      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24 bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h3 className="text-4xl font-bold mb-4 tracking-tight">{t("mentalHealthTitle")}</h3>
-            <p className="text-muted-foreground text-xl font-light max-w-3xl mx-auto">
+          <div className="text-center mb-8 sm:mb-16">
+            <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 tracking-tight">{t("mentalHealthTitle")}</h3>
+            <p className="text-muted-foreground text-base sm:text-xl font-light max-w-3xl mx-auto">
               {t("knowledgeStep")}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             <motion.div whileHover={{ scale: 1.02 }} className="flex">
               <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
                 <CardHeader>
@@ -442,10 +442,10 @@ export default function Home() {
       </section>
 
       {/* Navigation Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24">
+      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24">
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-16 tracking-tight cinematic-slide-up">Deepen Your Growth</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <h3 className="text-2xl sm:text-4xl font-bold text-center mb-8 sm:mb-16 tracking-tight cinematic-slide-up">Deepen Your Growth</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
             {[
               {
                 href: "/lift-others",
@@ -480,14 +480,14 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="px-4 sm:px-6 lg:px-8 py-24 bg-primary/5">
+      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24 bg-primary/5">
         <div className="max-w-5xl mx-auto">
-          <h3 className="text-4xl font-bold text-center mb-20 tracking-tight">{t("voicesOfWisdom")}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <h3 className="text-2xl sm:text-4xl font-bold text-center mb-10 sm:mb-20 tracking-tight">{t("voicesOfWisdom")}</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {testimonials.map((item, index) => (
               <div key={index} className="flex flex-col text-center italic">
-                <p className="text-xl mb-6 leading-relaxed font-light">"{item.quote}"</p>
-                <p className="font-semibold text-primary not-italic tracking-wide text-sm">— {item.author.toUpperCase()}</p>
+                <p className="text-lg sm:text-xl mb-4 sm:mb-6 leading-relaxed font-light">"{item.quote}"</p>
+                <p className="font-semibold text-primary not-italic tracking-wide text-xs sm:text-sm">— {item.author.toUpperCase()}</p>
               </div>
             ))}
           </div>
@@ -495,18 +495,18 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t px-4 sm:px-6 lg:px-8 py-16 bg-background">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-3">
+      <footer className="border-t px-4 sm:px-6 lg:px-8 py-8 sm:py-16 bg-background">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-8">
+          <div className="flex items-center gap-2 sm:gap-3">
             <img 
               src={logoImage} 
               alt="Uplifterra Logo" 
-              className="h-14 w-14 object-contain" 
+              className="h-10 w-10 sm:h-14 sm:w-14 object-contain" 
             />
-            <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
+            <span className="text-xl sm:text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
           </div>
-          <p className="text-muted-foreground font-light text-center">© 2025 Uplifterra. Elevating potential through connection and compassion.</p>
-          <div className="flex gap-6">
+          <p className="text-muted-foreground font-light text-center text-sm sm:text-base">© 2025 Uplifterra. Elevating potential through connection and compassion.</p>
+          <div className="flex gap-4 sm:gap-6">
             <Link href="/tips"><span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">Guides</span></Link>
             <Link href="/contact"><span className="text-sm text-muted-foreground hover:text-primary cursor-pointer transition-colors">Contact</span></Link>
           </div>
