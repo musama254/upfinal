@@ -140,17 +140,20 @@ export default function Home() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center gap-3">
+          <div className="flex justify-between items-center h-16 gap-2">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <img 
                 src={logoImage} 
                 alt="Uplifterra Logo" 
-                className="h-12 w-12 object-contain" 
+                className="h-10 w-10 sm:h-12 sm:w-12 object-contain" 
               />
-              <span className="text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
+              <span className="text-lg sm:text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
-            <div className="flex items-center gap-2">
-              <LanguageSelector />
+            <div className="flex items-center gap-1 sm:gap-2">
+              {/* Language selector - hidden on small mobile, visible on larger screens */}
+              <div className="hidden sm:block">
+                <LanguageSelector />
+              </div>
               <Sheet>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="icon" className="hover-elevate active-elevate-2">
@@ -165,6 +168,11 @@ export default function Home() {
                     </SheetDescription>
                   </SheetHeader>
                   <div className="grid gap-4 py-4">
+                    {/* Language selector in mobile menu */}
+                    <div className="sm:hidden pb-2 border-b">
+                      <p className="text-sm text-muted-foreground mb-2">Language</p>
+                      <LanguageSelector />
+                    </div>
                     <Link href="/">
                       <Button variant="outline" className="w-full justify-start gap-2">
                         <Heart className="h-4 w-4" /> {t("home")}
@@ -220,19 +228,26 @@ export default function Home() {
               {isAuthenticated ? (
                 <Link href="/dashboard">
                   <Button variant="default" size="sm" className="gap-2" data-testid="button-dashboard">
-                    Dashboard
+                    <span className="hidden sm:inline">Dashboard</span>
+                    <LayoutPanelLeft className="h-4 w-4 sm:hidden" />
                   </Button>
                 </Link>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 sm:gap-2">
                   <Link href="/login">
-                    <Button variant="ghost" size="sm" className="gap-1" data-testid="button-login">
+                    <Button variant="ghost" size="icon" className="sm:hidden" data-testid="button-login-mobile">
+                      <LogIn className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="sm" className="hidden sm:flex gap-1" data-testid="button-login">
                       <LogIn className="h-4 w-4" />
                       Login
                     </Button>
                   </Link>
                   <Link href="/signup">
-                    <Button variant="default" size="sm" className="gap-1" data-testid="button-signup">
+                    <Button variant="default" size="icon" className="sm:hidden" data-testid="button-signup-mobile">
+                      <UserPlus className="h-4 w-4" />
+                    </Button>
+                    <Button variant="default" size="sm" className="hidden sm:flex gap-1" data-testid="button-signup">
                       <UserPlus className="h-4 w-4" />
                       Sign Up
                     </Button>
