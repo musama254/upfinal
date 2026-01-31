@@ -66,11 +66,12 @@ export default function Signup() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4 overflow-x-hidden">
       <div className="w-full max-w-md">
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-6 sm:mb-8">
           <Link href="/">
             <Button variant="ghost" size="sm" className="gap-2">
               <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              <span className="hidden sm:inline">Back to Home</span>
+              <span className="sm:hidden">Back</span>
             </Button>
           </Link>
           <Button
@@ -83,21 +84,21 @@ export default function Signup() {
           </Button>
         </div>
         
-        <Card className="shadow-lg">
-          <CardHeader className="text-center space-y-4">
+        <Card className="modern-card glow-primary overflow-visible">
+          <CardHeader className="text-center space-y-3 sm:space-y-4 p-4 sm:p-6">
             <div className="flex justify-center">
               <img 
                 src={logoImage} 
                 alt="Uplifterra Logo" 
-                className="h-16 w-16 object-contain" 
+                className="h-12 w-12 sm:h-16 sm:w-16 object-contain" 
               />
             </div>
-            <CardTitle className="text-2xl font-bold">Create Account</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-xl sm:text-2xl font-bold">Create Account</CardTitle>
+            <CardDescription className="text-sm sm:text-base">
               Join Uplifterra and start your wellness journey
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 sm:p-6 pt-0">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="username">Username</Label>

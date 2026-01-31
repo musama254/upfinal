@@ -33,52 +33,40 @@ function ExpandableCard({ href, title, desc, details, t }: ExpandableCardProps) 
       className="relative group"
       onClick={() => setIsExpanded(!isExpanded)}
     >
-      <motion.div
-        layout
-        initial={{ borderRadius: 24 }}
-        animate={{ 
-          height: isExpanded ? "auto" : "320px",
-        }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className={`bg-card border-2 border-transparent hover:border-primary/20 shadow-lg hover:shadow-2xl overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
+      <div
+        className={`modern-card hover-elevate overflow-hidden cursor-pointer flex flex-col ${isExpanded ? 'z-20' : 'z-10'}`}
+        style={{ minHeight: isExpanded ? 'auto' : '320px' }}
       >
-        <CardHeader className="bg-primary/5 p-8 border-b border-primary/10">
-          <motion.h4 layout="position" className="text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
+        <CardHeader className="bg-gradient-to-r from-primary/5 to-primary/10 p-6 sm:p-8 border-b border-primary/10">
+          <h4 className="text-xl sm:text-2xl font-bold tracking-tight">
             {title}
-          </motion.h4>
+          </h4>
         </CardHeader>
-        <CardContent className="p-8 flex-1 flex flex-col">
-          <motion.p layout="position" className="text-muted-foreground text-lg leading-relaxed mb-6">
+        <CardContent className="p-6 sm:p-8 flex-1 flex flex-col">
+          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-6">
             {desc}
-          </motion.p>
+          </p>
           
-          <AnimatePresence>
-            {isExpanded && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
-              >
-                <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
-                  {details}
-                </p>
-                <Link href={href}>
-                  <Button className="w-full gap-2 rounded-full h-12 text-lg font-medium" onClick={(e) => e.stopPropagation()}>
-                    View Full Guide <ArrowRight className="w-5 h-5" />
-                  </Button>
-                </Link>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {isExpanded && (
+            <div className="overflow-hidden animate-in fade-in slide-in-from-top-2 duration-300">
+              <p className="text-muted-foreground leading-relaxed mb-8 border-t border-primary/10 pt-6">
+                {details}
+              </p>
+              <Link href={href}>
+                <Button size="lg" className="w-full gap-2 rounded-full" onClick={(e) => e.stopPropagation()}>
+                  View Full Guide <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+            </div>
+          )}
 
           {!isExpanded && (
-            <div className="mt-auto flex items-center text-primary font-medium cinematic-fade-in">
-              {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <div className="mt-auto flex items-center text-primary font-medium">
+              {t("clickToExpand")} <ArrowRight className="ml-2 w-4 h-4" />
             </div>
           )}
         </CardContent>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -138,16 +126,16 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur">
+      <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 gap-2">
-            <div className="flex items-center gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
               <img 
                 src={logoImage} 
                 alt="Uplifterra Logo" 
-                className="h-10 w-10 sm:h-12 sm:w-12 object-contain" 
+                className="h-9 w-9 sm:h-11 sm:w-11 object-contain" 
               />
-              <span className="text-lg sm:text-2xl font-bold tracking-tight text-primary">Uplifterra</span>
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-primary">Uplifterra</span>
             </div>
             <div className="flex items-center gap-1 sm:gap-2">
               {/* Language selector - hidden on small mobile, visible on larger screens */}
@@ -156,7 +144,7 @@ export default function Home() {
               </div>
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="hover-elevate active-elevate-2">
+                  <Button variant="ghost" size="icon">
                     <LayoutPanelLeft className="h-5 w-5" />
                   </Button>
                 </SheetTrigger>
@@ -197,21 +185,18 @@ export default function Home() {
                 </SheetContent>
               </Sheet>
 
-              <div className="hidden md:flex items-center border rounded-full px-4 py-1.5 gap-4 shadow-sm bg-background/50 backdrop-blur-sm mr-4">
+              <div className="hidden md:flex items-center border border-border/50 rounded-full px-2 py-1 gap-1 bg-muted/30 backdrop-blur-sm mr-3">
                 <Link href="/">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("home")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("home")}</span>
                 </Link>
-                <div className="w-[1px] h-4 bg-border" />
                 <Link href="/tips">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("guides")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("guides")}</span>
                 </Link>
-                <div className="w-[1px] h-4 bg-border" />
                 <Link href="/progress">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("progress")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("progress")}</span>
                 </Link>
-                <div className="w-[1px] h-4 bg-border" />
                 <Link href="/quiz">
-                  <span className="text-sm font-medium hover:text-primary cursor-pointer transition-colors px-1">{t("quiz")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("quiz")}</span>
                 </Link>
               </div>
 
@@ -267,12 +252,12 @@ export default function Home() {
               key={idx}
               src={img}
               alt={`Serene scene ${idx + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover brightness-[0.7] transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover brightness-[0.65] transition-opacity duration-1000 ${
                 idx === currentImageIndex ? "opacity-100" : "opacity-0"
               }`}
             />
           ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-background" />
+          <div className="absolute inset-0 hero-gradient" />
           
           {/* Brand Overlay - hidden on mobile */}
           <div className="hidden sm:block absolute top-12 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
@@ -321,40 +306,36 @@ export default function Home() {
       </section>
 
       {/* Motivation Cards */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24 bg-muted/30">
+      <section className="px-4 sm:px-6 lg:px-8 section-padding-sm bg-muted/20">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10 sm:mb-20">
+          <div className="text-center mb-10 sm:mb-16">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">{t("coreValues")}</span>
             <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 tracking-tight">{t("coreValues")}</h3>
-            <p className="text-muted-foreground text-base sm:text-xl font-light">The foundation of personal and collective growth</p>
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">The foundation of personal and collective growth</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {motivations.map((item, index) => {
               const Icon = item.icon;
               return (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="flex"
+                  className="flex group"
                 >
-                  <Card className="border-none shadow-sm hover:shadow-md transition-all bg-background w-full flex flex-col">
-                    <CardHeader className="pb-4">
-                      <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mb-4 border border-primary/10">
-                        <Icon className="w-7 h-7 text-primary" />
+                  <Card className="modern-card hover-elevate w-full flex flex-col overflow-visible">
+                    <CardHeader className="pb-3">
+                      <div className="icon-container w-12 h-12 sm:w-14 sm:h-14 mb-4">
+                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
                       </div>
-                      <h4 className="text-xl font-semibold tracking-tight">{item.title}</h4>
+                      <h4 className="text-lg sm:text-xl font-semibold tracking-tight">{item.title}</h4>
                     </CardHeader>
-                    <CardContent className="flex-1 overflow-hidden group">
-                      <p className="text-muted-foreground leading-relaxed line-clamp-2 group-hover:line-clamp-none transition-all duration-300">
+                    <CardContent className="flex-1 pt-0">
+                      <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                         {item.description}
                       </p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -362,27 +343,28 @@ export default function Home() {
       </section>
 
       {/* Mental Health Information Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-12 sm:py-24 bg-background">
+      <section className="px-4 sm:px-6 lg:px-8 section-padding bg-background">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 sm:mb-16">
+          <div className="text-center mb-10 sm:mb-16">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">Learn & Grow</span>
             <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 tracking-tight">{t("mentalHealthTitle")}</h3>
-            <p className="text-muted-foreground text-base sm:text-xl font-light max-w-3xl mx-auto">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
               {t("knowledgeStep")}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
-              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="flex group">
+              <Card className="modern-card hover-elevate w-full flex flex-col overflow-visible">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">{t("depressionTitle")}</h4>
+                  <h4 className="text-xl sm:text-2xl font-bold text-primary">{t("depressionTitle")}</h4>
                 </CardHeader>
-                <CardContent className="space-y-4 flex-1 overflow-hidden group">
-                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                <CardContent className="space-y-4 flex-1">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                     {t("depressionDesc")}
                   </p>
-                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">{t("whatItLeadsTo")}</h5>
+                  <div className="pt-4 border-t border-border/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2 text-sm">{t("whatItLeadsTo")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Chronic physical pain and fatigue</li>
                       <li>• Social isolation and withdrawal</li>
@@ -392,19 +374,19 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
-              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+            <div className="flex group">
+              <Card className="modern-card hover-elevate w-full flex flex-col overflow-visible">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">{t("anxietyTitle")}</h4>
+                  <h4 className="text-xl sm:text-2xl font-bold text-primary">{t("anxietyTitle")}</h4>
                 </CardHeader>
-                <CardContent className="space-y-4 flex-1 overflow-hidden group">
-                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                <CardContent className="space-y-4 flex-1">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                     {t("anxietyDesc")}
                   </p>
-                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">{t("whatItLeadsTo")}</h5>
+                  <div className="pt-4 border-t border-border/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2 text-sm">{t("whatItLeadsTo")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Panic attacks and heart palpitations</li>
                       <li>• Sleep disturbances and insomnia</li>
@@ -414,19 +396,19 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
 
-            <motion.div whileHover={{ scale: 1.02 }} className="flex">
-              <Card className="border-none shadow-md bg-muted/20 w-full flex flex-col">
+            <div className="flex group">
+              <Card className="modern-card hover-elevate w-full flex flex-col overflow-visible">
                 <CardHeader>
-                  <h4 className="text-2xl font-bold text-primary">{t("mentalHealthGeneral")}</h4>
+                  <h4 className="text-xl sm:text-2xl font-bold text-primary">{t("mentalHealthGeneral")}</h4>
                 </CardHeader>
-                <CardContent className="space-y-4 flex-1 overflow-hidden group">
-                  <p className="text-muted-foreground leading-relaxed line-clamp-3 group-hover:line-clamp-none transition-all duration-300">
+                <CardContent className="space-y-4 flex-1">
+                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
                     {t("mentalHealthGeneralDesc")}
                   </p>
-                  <div className="pt-4 border-t border-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <h5 className="font-semibold text-foreground mb-2">{t("impactOnLife")}</h5>
+                  <div className="pt-4 border-t border-border/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <h5 className="font-semibold text-foreground mb-2 text-sm">{t("impactOnLife")}</h5>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Affects decision-making abilities</li>
                       <li>• Influences how we relate to others</li>
@@ -436,7 +418,7 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
