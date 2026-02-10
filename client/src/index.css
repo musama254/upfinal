@@ -127,6 +127,10 @@ html {
   --shadow-2xl: 0px 2px 0px 0px hsl(9, 75%, 61% / 0.00);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
+  --nav-home: 152 55% 38%;
+  --nav-guides: 263 55% 52%;
+  --nav-progress: 199 75% 44%;
+  --nav-quiz: 38 80% 45%;
 
 /* Fallback for older browsers */
   --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
@@ -197,6 +201,10 @@ html {
   --chart-3: 340 75% 55%;
   --chart-4: 162 63% 41%;
   --chart-5: 280 65% 60%;
+  --nav-home: 152 55% 55%;
+  --nav-guides: 263 55% 68%;
+  --nav-progress: 199 75% 60%;
+  --nav-quiz: 38 80% 60%;
   --shadow-2xs: 0px 2px 0px 0px hsl(220 13% 8% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(220 13% 8% / 0.00);
   --shadow-sm: 0px 2px 0px 0px hsl(220 13% 8% / 0.00), 0px 1px 2px -1px hsl(220 13% 8% / 0.00);

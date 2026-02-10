@@ -187,16 +187,16 @@ export default function Home() {
 
               <div className="hidden md:flex items-center border border-border/50 rounded-full px-2 py-1 gap-1 bg-muted/30 backdrop-blur-sm mr-3">
                 <Link href="/">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("home")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-home))' }}>{t("home")}</span>
                 </Link>
                 <Link href="/tips">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("guides")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-guides))' }}>{t("guides")}</span>
                 </Link>
                 <Link href="/progress">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("progress")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-progress))' }}>{t("progress")}</span>
                 </Link>
                 <Link href="/quiz">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate">{t("quiz")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-quiz))' }}>{t("quiz")}</span>
                 </Link>
               </div>
 
