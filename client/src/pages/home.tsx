@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft, LogIn, UserPlus } from "lucide-react";
+import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft, LogIn, UserPlus, Home as HomeIcon, BookOpen, TrendingUp, BrainCircuit } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
@@ -187,16 +187,28 @@ export default function Home() {
 
               <div className="hidden md:flex items-center border border-border/50 rounded-full px-2 py-1 gap-1 bg-muted/30 backdrop-blur-sm mr-3">
                 <Link href="/">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-home))' }}>{t("home")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate flex items-center gap-1.5" style={{ color: 'hsl(var(--nav-home))' }}>
+                    <HomeIcon className="w-3.5 h-3.5" />
+                    {t("home")}
+                  </span>
                 </Link>
                 <Link href="/tips">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-guides))' }}>{t("guides")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate flex items-center gap-1.5" style={{ color: 'hsl(var(--nav-guides))' }}>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    {t("guides")}
+                  </span>
                 </Link>
                 <Link href="/progress">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-progress))' }}>{t("progress")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate flex items-center gap-1.5" style={{ color: 'hsl(var(--nav-progress))' }}>
+                    <TrendingUp className="w-3.5 h-3.5" />
+                    {t("progress")}
+                  </span>
                 </Link>
                 <Link href="/quiz">
-                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate" style={{ color: 'hsl(var(--nav-quiz))' }}>{t("quiz")}</span>
+                  <span className="text-sm font-medium cursor-pointer px-3 py-1.5 rounded-full hover-elevate flex items-center gap-1.5" style={{ color: 'hsl(var(--nav-quiz))' }}>
+                    <BrainCircuit className="w-3.5 h-3.5" />
+                    {t("quiz")}
+                  </span>
                 </Link>
               </div>
 
