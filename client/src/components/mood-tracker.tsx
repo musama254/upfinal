@@ -4,7 +4,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { Smile, Meh, Frown, Heart, Sparkles } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { Smile, Meh, Frown, Heart, Sparkles, TrendingUp } from "lucide-react";
 
 type Mood = "great" | "good" | "okay" | "low" | "struggling";
 
@@ -21,7 +24,15 @@ const moodOptions: MoodOption[] = [
   { id: "struggling", icon: Heart },
 ];
 
-const translations: Record<string, Record<Mood | "title" | "question" | "thankYou" | "message" | "another", string>> = {
+const moodScores: Record<Mood, number> = {
+  great: 5,
+  good: 4,
+  okay: 3,
+  low: 2,
+  struggling: 1,
+};
+
+const translations: Record<string, Record<string, string>> = {
   en: {
     title: "Mood Check-In",
     question: "How are you feeling right now?",
@@ -33,6 +44,8 @@ const translations: Record<string, Record<Mood | "title" | "question" | "thankYo
     thankYou: "Thank you for sharing",
     message: "Remember, every feeling is valid. We're here for you.",
     another: "Check in again",
+    recentMoods: "Recent Mood Trend",
+    noHistory: "Start tracking to see your trend",
   },
   es: {
     title: "Estado de Ánimo",
@@ -45,6 +58,8 @@ const translations: Record<string, Record<Mood | "title" | "question" | "thankYo
     thankYou: "Gracias por compartir",
     message: "Recuerda, cada sentimiento es válido. Estamos aquí para ti.",
     another: "Registrar de nuevo",
+    recentMoods: "Tendencia reciente",
+    noHistory: "Comienza a registrar para ver tu tendencia",
   },
   zh: {
     title: "心情记录",
@@ -57,6 +72,8 @@ const translations: Record<string, Record<Mood | "title" | "question" | "thankYo
     thankYou: "感谢分享",
     message: "记住，每种感受都是有效的。我们在这里陪伴你。",
     another: "再次记录",
+    recentMoods: "近期趋势",
+    noHistory: "开始记录以查看趋势",
   },
 };
 
@@ -87,21 +104,43 @@ const encouragements: Record<string, Record<Mood, string>> = {
 export function MoodTracker() {
   const { language } = useLanguage();
   const reducedMotion = useReducedMotion();
+  const { isAuthenticated } = useAuth();
   const t = translations[language] || translations.en;
   const e = encouragements[language] || encouragements.en;
   
   const [selectedMood, setSelectedMood] = useState<Mood | null>(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
+  const { data: moodHistory } = useQuery<any[]>({
+    queryKey: ["/api/mood"],
+    enabled: isAuthenticated,
+  });
+
+  const saveMoodMutation = useMutation({
+    mutationFn: async (mood: string) => {
+      const res = await apiRequest("POST", "/api/mood", { mood });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/mood"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/streak"] });
+    },
+  });
+
   const handleMoodSelect = (mood: Mood) => {
     setSelectedMood(mood);
     setShowConfirmation(true);
+    if (isAuthenticated) {
+      saveMoodMutation.mutate(mood);
+    }
   };
 
   const handleReset = () => {
     setSelectedMood(null);
     setShowConfirmation(false);
   };
+
+  const recentMoods = (moodHistory || []).slice(0, 7).reverse();
 
   return (
     <Card className="overflow-visible">
@@ -147,6 +186,33 @@ export function MoodTracker() {
                   </motion.div>
                 ))}
               </div>
+
+              {isAuthenticated && recentMoods.length > 0 && (
+                <div className="mt-6 pt-4 border-t border-border/50" data-testid="chart-mood-trend">
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <TrendingUp className="w-4 h-4 text-muted-foreground" />
+                    <p className="text-xs text-muted-foreground font-medium">{t.recentMoods}</p>
+                  </div>
+                  <div className="flex items-end justify-center gap-1.5">
+                    {recentMoods.map((entry: any, i: number) => {
+                      const score = moodScores[entry.mood as Mood] || 3;
+                      const height = score * 8;
+                      return (
+                        <div key={i} className="flex flex-col items-center gap-1">
+                          <div
+                            className="w-4 rounded-sm bg-primary/60"
+                            style={{ height: `${height}px` }}
+                            data-testid={`mood-bar-${i}`}
+                          />
+                          <span className="text-[10px] text-muted-foreground">
+                            {new Date(entry.created_at).toLocaleDateString(undefined, { weekday: 'narrow' })}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </motion.div>
           ) : (
             <motion.div

@@ -164,6 +164,8 @@ export const translations: Translations = {
   quitConfirm: { en: "Are you sure you want to quit? Your progress will be lost.", zh: "确定要退出吗？你的进度将会丢失。", es: "¿Estás seguro de que quieres salir? Tu progreso se perderá." },
   stay: { en: "Stay", zh: "继续", es: "Quedarse" },
   quit: { en: "Quit", zh: "退出", es: "Salir" },
+  forum: { en: "Forum", zh: "论坛", es: "Foro" },
+  resources: { en: "Resources", zh: "资源", es: "Recursos" },
   streak: { en: "streak", zh: "连击", es: "racha" },
   personalBest: { en: "Personal Best", zh: "最佳成绩", es: "Mejor puntuación" },
   newPersonalBest: { en: "NEW PERSONAL BEST!", zh: "新的最佳成绩！", es: "¡NUEVA MEJOR PUNTUACIÓN!" },

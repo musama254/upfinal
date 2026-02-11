@@ -23,6 +23,8 @@ import Quiz from "@/pages/quiz";
 import Login from "@/pages/login";
 import Signup from "@/pages/signup";
 import Dashboard from "@/pages/dashboard";
+import Forum from "@/pages/forum";
+import Resources from "@/pages/resources";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -104,6 +106,8 @@ function Router() {
           <Route path="/tips-chronic" component={TipsChronicMental} />
           <Route path="/tips-systemic" component={TipsSystemicChallenges} />
           <Route path="/start-building" component={StartBuilding} />
+          <Route path="/forum" component={Forum} />
+          <Route path="/resources" component={Resources} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

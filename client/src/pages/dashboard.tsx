@@ -11,7 +11,10 @@ import {
   Heart,
   ArrowRight,
   Moon,
-  Sun
+  Sun,
+  MessageSquare,
+  Library,
+  Flame
 } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
@@ -19,6 +22,7 @@ import { LanguageSelector } from "@/components/language-selector";
 import { BreathingExercise } from "@/components/breathing-exercise";
 import { MoodTracker } from "@/components/mood-tracker";
 import { AffirmationGenerator } from "@/components/affirmation-generator";
+import { useQuery } from "@tanstack/react-query";
 import logoImage from "@assets/iiii-removebg-preview_1767771324733.png";
 
 export default function Dashboard() {
@@ -32,6 +36,11 @@ export default function Dashboard() {
       setLocation("/login");
     }
   }, [isLoading, isAuthenticated, setLocation]);
+
+  const { data: streakData } = useQuery<any>({
+    queryKey: ["/api/streak"],
+    enabled: isAuthenticated,
+  });
 
   const handleLogout = async () => {
     try {
@@ -72,6 +81,18 @@ export default function Dashboard() {
       title: t("quiz"),
       description: "Take a wellness quiz to learn more",
       href: "/quiz",
+    },
+    {
+      icon: MessageSquare,
+      title: t("forum") || "Forum",
+      description: "Join discussions with the community",
+      href: "/forum",
+    },
+    {
+      icon: Library,
+      title: t("resources") || "Resources",
+      description: "Professional mental health resources",
+      href: "/resources",
     },
     {
       icon: Heart,
@@ -141,11 +162,13 @@ export default function Dashboard() {
             <CardContent className="pt-5 sm:pt-6">
               <div className="flex items-center gap-3 sm:gap-4">
                 <div className="icon-container w-10 h-10 sm:w-12 sm:h-12">
-                  <Heart className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+                  <Flame className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">Wellness Score</p>
-                  <p className="text-lg sm:text-2xl font-bold">Start Today</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Current Streak</p>
+                  <p className="text-lg sm:text-2xl font-bold" data-testid="text-current-streak">
+                    {streakData?.currentStreak || 0} {streakData?.currentStreak === 1 ? "Day" : "Days"}
+                  </p>
                 </div>
               </div>
             </CardContent>
@@ -158,8 +181,10 @@ export default function Dashboard() {
                   <Target className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">Daily Streak</p>
-                  <p className="text-lg sm:text-2xl font-bold">Day 1</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Best Streak</p>
+                  <p className="text-lg sm:text-2xl font-bold" data-testid="text-longest-streak">
+                    {streakData?.longestStreak || 0} {streakData?.longestStreak === 1 ? "Day" : "Days"}
+                  </p>
                 </div>
               </div>
             </CardContent>
@@ -172,8 +197,10 @@ export default function Dashboard() {
                   <Zap className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs sm:text-sm text-muted-foreground">Achievements</p>
-                  <p className="text-lg sm:text-2xl font-bold">New Member</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Total Activities</p>
+                  <p className="text-lg sm:text-2xl font-bold" data-testid="text-total-activities">
+                    {streakData?.totalActivities || 0}
+                  </p>
                 </div>
               </div>
             </CardContent>

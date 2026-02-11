@@ -107,9 +107,13 @@ export function AffirmationGenerator() {
   const t = translations[language] || translations.en;
   const affirmationList = affirmations[language] || affirmations.en;
   
-  const [currentIndex, setCurrentIndex] = useState(() => 
-    Math.floor(Math.random() * affirmationList.length)
-  );
+  const getDailyIndex = () => {
+    const today = new Date();
+    const dayOfYear = Math.floor((today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / 86400000);
+    return dayOfYear % affirmationList.length;
+  };
+
+  const [currentIndex, setCurrentIndex] = useState(getDailyIndex);
   const [copied, setCopied] = useState(false);
   const [isSpinning, setIsSpinning] = useState(false);
 

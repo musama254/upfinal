@@ -2,9 +2,10 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import multer from "multer";
-import { insertDashboardSchema, insertDataSourceSchema } from "@shared/schema";
+import { insertDashboardSchema, insertDataSourceSchema, insertForumPostSchema, insertForumReplySchema, insertMoodEntrySchema } from "@shared/schema";
 import OpenAI from "openai";
-import { setupCustomAuth, registerCustomAuthRoutes } from "./auth";
+import { setupCustomAuth, registerCustomAuthRoutes, isAuthenticated } from "./auth";
+import { pool } from "./db";
 
 const openai = new OpenAI({
   apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
@@ -14,7 +15,6 @@ const openai = new OpenAI({
 const upload = multer({ storage: multer.memoryStorage() });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Setup custom authentication
   setupCustomAuth(app);
   registerCustomAuthRoutes(app);
 
@@ -164,7 +164,178 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ===== FORUM ROUTES =====
+  app.get("/api/forum/posts", async (req, res) => {
+    try {
+      const category = req.query.category as string | undefined;
+      let query = "SELECT * FROM forum_posts";
+      const params: string[] = [];
+      if (category && category !== "all") {
+        query += " WHERE category = $1";
+        params.push(category);
+      }
+      query += " ORDER BY created_at DESC";
+      const result = await pool.query(query, params);
+      res.json(result.rows);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch posts" });
+    }
+  });
+
+  app.get("/api/forum/posts/:id", async (req, res) => {
+    try {
+      const postResult = await pool.query("SELECT * FROM forum_posts WHERE id = $1", [req.params.id]);
+      if (postResult.rows.length === 0) {
+        return res.status(404).json({ error: "Post not found" });
+      }
+      const repliesResult = await pool.query("SELECT * FROM forum_replies WHERE post_id = $1 ORDER BY created_at ASC", [req.params.id]);
+      res.json({ post: postResult.rows[0], replies: repliesResult.rows });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch post" });
+    }
+  });
+
+  app.post("/api/forum/posts", isAuthenticated, async (req, res) => {
+    try {
+      const { title, content, category } = req.body;
+      if (!title || !content) {
+        return res.status(400).json({ error: "Title and content are required" });
+      }
+      const result = await pool.query(
+        "INSERT INTO forum_posts (user_id, username, title, content, category) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+        [req.session.userId, req.session.username, title, content, category || "general"]
+      );
+      res.status(201).json(result.rows[0]);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create post" });
+    }
+  });
+
+  app.delete("/api/forum/posts/:id", isAuthenticated, async (req, res) => {
+    try {
+      const post = await pool.query("SELECT * FROM forum_posts WHERE id = $1", [req.params.id]);
+      if (post.rows.length === 0) return res.status(404).json({ error: "Post not found" });
+      if (post.rows[0].user_id !== req.session.userId) return res.status(403).json({ error: "Not authorized" });
+      await pool.query("DELETE FROM forum_posts WHERE id = $1", [req.params.id]);
+      res.status(204).send();
+    } catch (error) {
+      res.status(500).json({ error: "Failed to delete post" });
+    }
+  });
+
+  app.post("/api/forum/posts/:id/replies", isAuthenticated, async (req, res) => {
+    try {
+      const { content } = req.body;
+      if (!content) return res.status(400).json({ error: "Content is required" });
+      const result = await pool.query(
+        "INSERT INTO forum_replies (post_id, user_id, username, content) VALUES ($1, $2, $3, $4) RETURNING *",
+        [req.params.id, req.session.userId, req.session.username, content]
+      );
+      res.status(201).json(result.rows[0]);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to create reply" });
+    }
+  });
+
+  // ===== MOOD TRACKING ROUTES =====
+  app.get("/api/mood", isAuthenticated, async (req, res) => {
+    try {
+      const result = await pool.query(
+        "SELECT * FROM mood_entries WHERE user_id = $1 ORDER BY created_at DESC LIMIT 30",
+        [req.session.userId]
+      );
+      res.json(result.rows);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch mood entries" });
+    }
+  });
+
+  app.post("/api/mood", isAuthenticated, async (req, res) => {
+    try {
+      const { mood, note } = req.body;
+      if (!mood) return res.status(400).json({ error: "Mood is required" });
+      const result = await pool.query(
+        "INSERT INTO mood_entries (user_id, mood, note) VALUES ($1, $2, $3) RETURNING *",
+        [req.session.userId, mood, note || null]
+      );
+      // Also update streak
+      await updateStreak(req.session.userId!);
+      res.status(201).json(result.rows[0]);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to save mood" });
+    }
+  });
+
+  // ===== STREAK ROUTES =====
+  app.get("/api/streak", isAuthenticated, async (req, res) => {
+    try {
+      const result = await pool.query("SELECT * FROM user_streaks WHERE user_id = $1", [req.session.userId]);
+      if (result.rows.length === 0) {
+        res.json({ currentStreak: 0, longestStreak: 0, totalActivities: 0, lastActivityDate: null });
+      } else {
+        const row = result.rows[0];
+        res.json({
+          currentStreak: row.current_streak,
+          longestStreak: row.longest_streak,
+          totalActivities: row.total_activities,
+          lastActivityDate: row.last_activity_date,
+        });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch streak" });
+    }
+  });
+
+  app.post("/api/streak/activity", isAuthenticated, async (req, res) => {
+    try {
+      const streak = await updateStreak(req.session.userId!);
+      res.json(streak);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update streak" });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
+}
+
+async function updateStreak(userId: string) {
+  const today = new Date().toISOString().split("T")[0];
+  const result = await pool.query("SELECT * FROM user_streaks WHERE user_id = $1", [userId]);
+
+  if (result.rows.length === 0) {
+    const insert = await pool.query(
+      "INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, total_activities) VALUES ($1, 1, 1, $2, 1) RETURNING *",
+      [userId, today]
+    );
+    const row = insert.rows[0];
+    return { currentStreak: row.current_streak, longestStreak: row.longest_streak, totalActivities: row.total_activities, lastActivityDate: row.last_activity_date };
+  }
+
+  const streak = result.rows[0];
+  const lastDate = streak.last_activity_date ? new Date(streak.last_activity_date).toISOString().split("T")[0] : null;
+
+  if (lastDate === today) {
+    return { currentStreak: streak.current_streak, longestStreak: streak.longest_streak, totalActivities: streak.total_activities, lastActivityDate: streak.last_activity_date };
+  }
+
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yesterdayStr = yesterday.toISOString().split("T")[0];
+
+  let newStreak = 1;
+  if (lastDate === yesterdayStr) {
+    newStreak = streak.current_streak + 1;
+  }
+
+  const newLongest = Math.max(newStreak, streak.longest_streak);
+  const newTotal = streak.total_activities + 1;
+
+  const update = await pool.query(
+    "UPDATE user_streaks SET current_streak = $1, longest_streak = $2, last_activity_date = $3, total_activities = $4 WHERE user_id = $5 RETURNING *",
+    [newStreak, newLongest, today, newTotal, userId]
+  );
+  const row = update.rows[0];
+  return { currentStreak: row.current_streak, longestStreak: row.longest_streak, totalActivities: row.total_activities, lastActivityDate: row.last_activity_date };
 }
