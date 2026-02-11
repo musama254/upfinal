@@ -5,10 +5,10 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ArrowRight, Heart, Users, Zap, Target, Moon, Sun, LayoutPanelLeft, LogIn, UserPlus, Home as HomeIcon, BookOpen, TrendingUp, BrainCircuit } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import heroImage1 from "@assets/stock_images/serene_nature_landsc_bb05d27b.jpg";
-import heroImage2 from "@assets/stock_images/serene_peaceful_natu_694efe23.jpg";
-import heroImage3 from "@assets/stock_images/serene_peaceful_natu_a2e58947.jpg";
-import heroImage4 from "@assets/stock_images/serene_peaceful_natu_c1f7e546.jpg";
+import heroImage1 from "@assets/optimized/hero1.jpg";
+import heroImage2 from "@assets/optimized/hero2.jpg";
+import heroImage3 from "@assets/optimized/hero3.jpg";
+import heroImage4 from "@assets/optimized/hero4.jpg";
 import { useTheme } from "@/hooks/use-theme";
 import { useLanguage } from "@/hooks/use-language";
 import { LanguageSelector } from "@/components/language-selector";
@@ -259,16 +259,23 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative h-[70vh] sm:h-[85vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 z-0 transition-opacity duration-1000">
-          {HERO_IMAGES.map((img, idx) => (
-            <img
-              key={idx}
-              src={img}
-              alt={`Serene scene ${idx + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover brightness-[0.65] transition-opacity duration-1000 ${
-                idx === currentImageIndex ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
+          {HERO_IMAGES.map((img, idx) => {
+            const isActive = idx === currentImageIndex;
+            const isAdjacent = idx === (currentImageIndex + 1) % HERO_IMAGES.length;
+            if (!isActive && !isAdjacent) return null;
+            return (
+              <img
+                key={idx}
+                src={img}
+                alt={`Serene nature scene ${idx + 1}`}
+                width={1920}
+                height={1080}
+                className={`absolute inset-0 w-full h-full object-cover brightness-[0.65] transition-opacity duration-1000 ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
+            );
+          })}
           <div className="absolute inset-0 hero-gradient" />
           
           {/* Brand Overlay - hidden on mobile */}
