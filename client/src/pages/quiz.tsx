@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, XCircle, ArrowRight, RefreshCcw, Moon, Sun, Flame, Trophy, Star, X, Zap, Brain, Rocket } from "lucide-react";
 import { Link } from "wouter";
 import { useLanguage } from "@/hooks/use-language";
 import { useTheme } from "@/hooks/use-theme";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { LanguageSelector } from "@/components/language-selector";
 import confetti from "canvas-confetti";
 import {
@@ -216,9 +217,220 @@ function triggerConfetti() {
   }());
 }
 
+function BrainScoreAnimation({ percentage, reducedMotion }: { percentage: number; reducedMotion: boolean }) {
+  const [phase, setPhase] = useState<"bar" | "morphing" | "brain">(reducedMotion ? "brain" : "bar");
+  const [barWidth, setBarWidth] = useState(reducedMotion ? percentage : 0);
+  const [displayPercent, setDisplayPercent] = useState(reducedMotion ? percentage : 0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setPhase("brain");
+      setBarWidth(percentage);
+      setDisplayPercent(percentage);
+      return;
+    }
+
+    const barTimer = setTimeout(() => {
+      setBarWidth(percentage);
+    }, 300);
+
+    let countInterval: ReturnType<typeof setInterval>;
+    const countTimer = setTimeout(() => {
+      let current = 0;
+      const step = Math.max(1, Math.floor(percentage / 40));
+      countInterval = setInterval(() => {
+        current += step;
+        if (current >= percentage) {
+          current = percentage;
+          clearInterval(countInterval);
+        }
+        setDisplayPercent(current);
+      }, 30);
+    }, 300);
+
+    const morphTimer = setTimeout(() => {
+      setPhase("morphing");
+    }, 1800);
+
+    const brainTimer = setTimeout(() => {
+      setPhase("brain");
+    }, 2400);
+
+    return () => {
+      clearTimeout(barTimer);
+      clearTimeout(countTimer);
+      clearTimeout(morphTimer);
+      clearTimeout(brainTimer);
+      if (countInterval) clearInterval(countInterval);
+    };
+  }, [percentage, reducedMotion]);
+
+  const fillColor = percentage >= 80 ? "hsl(var(--primary))" : percentage >= 50 ? "hsl(45, 93%, 47%)" : "hsl(var(--destructive))";
+
+  return (
+    <div className="flex flex-col items-center gap-4 py-6" data-testid="brain-score-animation">
+      <AnimatePresence mode="wait">
+        {phase === "bar" && (
+          <motion.div
+            key="bar"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.3 }}
+            className="w-full flex flex-col items-center gap-3"
+          >
+            <div className="w-full max-w-xs h-6 bg-muted rounded-full overflow-hidden shadow-inner">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${barWidth}%` }}
+                transition={{ duration: 1.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="h-full rounded-full"
+                style={{ background: `linear-gradient(90deg, ${fillColor}, ${fillColor}dd)` }}
+              />
+            </div>
+            <span className="text-2xl font-bold" style={{ color: fillColor }}>
+              {displayPercent}%
+            </span>
+          </motion.div>
+        )}
+
+        {phase === "morphing" && (
+          <motion.div
+            key="morphing"
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col items-center gap-3"
+          >
+            <motion.div
+              animate={{
+                borderRadius: ["12px", "50%", "50%"],
+                width: ["280px", "140px", "140px"],
+                height: ["24px", "140px", "140px"],
+              }}
+              transition={{ duration: 0.6, ease: "easeInOut" }}
+              className="flex items-center justify-center overflow-hidden"
+              style={{ background: `${fillColor}20` }}
+            >
+              <motion.span
+                animate={{ fontSize: ["24px", "36px"] }}
+                transition={{ duration: 0.4, delay: 0.3 }}
+                className="font-bold"
+                style={{ color: fillColor }}
+              >
+                {displayPercent}%
+              </motion.span>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {phase === "brain" && (
+          <motion.div
+            key="brain"
+            initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.5, type: "spring", stiffness: 200 }}
+            className="flex flex-col items-center gap-2"
+          >
+            <div className="relative w-36 h-36" data-testid="brain-score-visual">
+              <svg viewBox="0 0 200 200" className="w-full h-full">
+                <defs>
+                  <clipPath id="brainClip">
+                    <path d="M100 20 C60 20, 25 50, 25 85 C25 105, 35 120, 45 130 C35 140, 30 155, 35 170 C40 185, 55 190, 70 185 C75 190, 85 195, 100 195 C115 195, 125 190, 130 185 C145 190, 160 185, 165 170 C170 155, 165 140, 155 130 C165 120, 175 105, 175 85 C175 50, 140 20, 100 20Z" />
+                  </clipPath>
+                  <linearGradient id="brainGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stopColor={fillColor} stopOpacity="0.9" />
+                    <stop offset="100%" stopColor={fillColor} stopOpacity="0.6" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M100 20 C60 20, 25 50, 25 85 C25 105, 35 120, 45 130 C35 140, 30 155, 35 170 C40 185, 55 190, 70 185 C75 190, 85 195, 100 195 C115 195, 125 190, 130 185 C145 190, 160 185, 165 170 C170 155, 165 140, 155 130 C165 120, 175 105, 175 85 C175 50, 140 20, 100 20Z"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  className="text-muted-foreground/30"
+                />
+                <g clipPath="url(#brainClip)">
+                  <motion.rect
+                    x="0"
+                    y="200"
+                    width="200"
+                    height="200"
+                    fill="url(#brainGrad)"
+                    initial={reducedMotion ? { y: 200 - (percentage / 100) * 200 } : { y: 200 }}
+                    animate={{ y: 200 - (percentage / 100) * 200 }}
+                    transition={reducedMotion ? { duration: 0 } : { duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
+                  />
+                </g>
+                <path
+                  d="M100 40 C100 40, 100 180, 100 180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="text-muted-foreground/20"
+                />
+                <path
+                  d="M70 60 C85 70, 85 90, 65 100"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="text-muted-foreground/20"
+                />
+                <path
+                  d="M130 60 C115 70, 115 90, 135 100"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="text-muted-foreground/20"
+                />
+                <path
+                  d="M60 130 C80 120, 80 140, 70 155"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="text-muted-foreground/20"
+                />
+                <path
+                  d="M140 130 C120 120, 120 140, 130 155"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  className="text-muted-foreground/20"
+                />
+              </svg>
+              <div className="absolute inset-0 flex items-center justify-center">
+                <motion.span
+                  className="text-3xl font-bold drop-shadow-sm"
+                  style={{ color: fillColor }}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={reducedMotion ? { duration: 0 } : { delay: 1, duration: 0.5 }}
+                  data-testid="text-brain-percentage"
+                >
+                  {percentage}%
+                </motion.span>
+              </div>
+            </div>
+            <motion.p
+              className="text-sm text-muted-foreground font-medium"
+              initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reducedMotion ? { duration: 0 } : { delay: 1.5, duration: 0.4 }}
+            >
+              Brain Power Score
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function Quiz() {
   const { theme, setTheme } = useTheme();
   const { t } = useLanguage();
+  const reducedMotion = useReducedMotion();
   const [difficulty, setDifficulty] = useState<Difficulty>(null);
   const [currentStep, setCurrentStep] = useState(0);
   const [score, setScore] = useState(0);
@@ -375,19 +587,15 @@ export default function Quiz() {
   }
 
   if (showResult) {
+    const percentage = Math.round((score / questions.length) * 100);
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4 overflow-hidden">
         <div className="max-w-md w-full relative z-10">
           <Card className="border-none shadow-2xl bg-card overflow-hidden rounded-luxury">
-            <CardHeader className="bg-primary text-primary-foreground py-12 text-center relative overflow-hidden">
-              {/* Static background circles */}
+            <CardHeader className="bg-primary text-primary-foreground py-8 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-20">
                 <div className="absolute top-0 left-1/4 w-32 h-32 rounded-full bg-white/30" />
                 <div className="absolute bottom-0 right-1/4 w-24 h-24 rounded-full bg-white/20" />
-              </div>
-              
-              <div className="mx-auto w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mb-4 relative z-10">
-                <CheckCircle2 className="w-12 h-12" />
               </div>
               <CardTitle className="text-3xl relative z-10">{t("quizComplete")}</CardTitle>
             </CardHeader>
@@ -401,7 +609,10 @@ export default function Quiz() {
                   </span>
                 </div>
               )}
-              <div className="text-6xl font-bold text-primary mb-4">
+
+              <BrainScoreAnimation percentage={percentage} reducedMotion={reducedMotion} />
+
+              <div className="text-3xl font-bold text-primary mb-2" data-testid="text-quiz-score">
                 {score}/{questions.length}
               </div>
               
@@ -417,17 +628,17 @@ export default function Quiz() {
               </div>
 
               <p className="text-muted-foreground text-lg mb-8 italic">
-                {score === questions.length ? "Incredible! You truly understand the essence of growth." : 
-                 score >= 7 ? "Great job! You're well on your journey." : 
-                 score >= 4 ? "Good effort! Keep learning and growing." :
+                {percentage === 100 ? "Incredible! You truly understand the essence of growth." : 
+                 percentage >= 70 ? "Great job! You're well on your journey." : 
+                 percentage >= 40 ? "Good effort! Keep learning and growing." :
                  "Every step is a learning opportunity. Keep exploring!"}
               </p>
               <div className="flex flex-col gap-4">
-                <Button onClick={resetQuiz} variant="outline" className="w-full h-12 rounded-full gap-2">
+                <Button onClick={resetQuiz} variant="outline" className="w-full rounded-full gap-2" data-testid="button-try-again">
                   <RefreshCcw className="w-4 h-4" /> {t("tryAgain")}
                 </Button>
                 <Link href="/">
-                  <Button className="w-full h-12 rounded-full gap-2">
+                  <Button className="w-full rounded-full gap-2" data-testid="button-back-home">
                     {t("backHome")} <ArrowRight className="w-4 h-4" />
                   </Button>
                 </Link>
