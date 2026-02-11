@@ -71,4 +71,57 @@ export const insertDashboardSchema = dashboardSchema.omit({ id: true });
 export type Dashboard = z.infer<typeof dashboardSchema>;
 export type InsertDashboard = z.infer<typeof insertDashboardSchema>;
 
+// Forum schemas
+export const forumPostSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  username: z.string(),
+  title: z.string().min(1, "Title is required"),
+  content: z.string().min(1, "Content is required"),
+  category: z.string().default("general"),
+  createdAt: z.string().optional(),
+});
+
+export const insertForumPostSchema = forumPostSchema.omit({ id: true, createdAt: true });
+export type ForumPost = z.infer<typeof forumPostSchema>;
+export type InsertForumPost = z.infer<typeof insertForumPostSchema>;
+
+export const forumReplySchema = z.object({
+  id: z.string(),
+  postId: z.string(),
+  userId: z.string(),
+  username: z.string(),
+  content: z.string().min(1, "Reply content is required"),
+  createdAt: z.string().optional(),
+});
+
+export const insertForumReplySchema = forumReplySchema.omit({ id: true, createdAt: true });
+export type ForumReply = z.infer<typeof forumReplySchema>;
+export type InsertForumReply = z.infer<typeof insertForumReplySchema>;
+
+// Mood entry schema
+export const moodEntrySchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  mood: z.string(),
+  note: z.string().optional(),
+  createdAt: z.string().optional(),
+});
+
+export const insertMoodEntrySchema = moodEntrySchema.omit({ id: true, createdAt: true });
+export type MoodEntry = z.infer<typeof moodEntrySchema>;
+export type InsertMoodEntry = z.infer<typeof insertMoodEntrySchema>;
+
+// User streak schema
+export const userStreakSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  currentStreak: z.number().default(0),
+  longestStreak: z.number().default(0),
+  lastActivityDate: z.string().optional(),
+  totalActivities: z.number().default(0),
+});
+
+export type UserStreak = z.infer<typeof userStreakSchema>;
+
 export * from "./models/auth";
