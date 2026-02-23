@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import multer from "multer";
-import { insertDashboardSchema, insertDataSourceSchema, insertForumPostSchema, insertForumReplySchema, insertMoodEntrySchema } from "@shared/schema";
+import { insertDashboardSchema, insertDataSourceSchema, insertForumPostSchema, insertForumReplySchema, insertMoodEntrySchema, insertJournalEntrySchema, insertWellnessGoalSchema } from "@shared/schema";
 import OpenAI from "openai";
 import { setupCustomAuth, registerCustomAuthRoutes, isAuthenticated } from "./auth";
 import { pool } from "./db";
@@ -292,6 +292,101 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(streak);
     } catch (error) {
       res.status(500).json({ error: "Failed to update streak" });
+    }
+  });
+
+  // ===== JOURNAL ROUTES =====
+  app.get("/api/journal", isAuthenticated, async (req, res) => {
+    try {
+      const entries = await storage.getJournalEntries(req.session.userId!);
+      res.json(entries);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch journal entries" });
+    }
+  });
+
+  app.post("/api/journal", isAuthenticated, async (req, res) => {
+    try {
+      const validated = insertJournalEntrySchema.parse({ ...req.body, userId: req.session.userId });
+      const entry = await storage.createJournalEntry(validated);
+      await updateStreak(req.session.userId!);
+      res.status(201).json(entry);
+    } catch (error) {
+      res.status(400).json({ error: "Invalid journal entry data" });
+    }
+  });
+
+  // ===== WELLNESS GOALS ROUTES =====
+  app.get("/api/wellness-goals", isAuthenticated, async (req, res) => {
+    try {
+      const today = new Date().toISOString().split("T")[0];
+      const goals = await storage.getWellnessGoals(req.session.userId!, today);
+      res.json(goals);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to fetch wellness goals" });
+    }
+  });
+
+  app.post("/api/wellness-goals", isAuthenticated, async (req, res) => {
+    try {
+      const validated = insertWellnessGoalSchema.parse({ ...req.body, userId: req.session.userId });
+      const today = new Date().toISOString().split("T")[0];
+      const result = await storage.toggleWellnessGoal(req.session.userId!, validated.goalKey, validated.completed, today);
+      if (validated.completed) {
+        await updateStreak(req.session.userId!);
+      }
+      res.json(result || { deleted: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update wellness goal" });
+    }
+  });
+
+  // ===== WELLNESS SCORE =====
+  app.get("/api/wellness-score", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.session.userId;
+      const today = new Date().toISOString().split("T")[0];
+      const goalsResult = await pool.query(
+        "SELECT COUNT(*) as completed FROM wellness_goals WHERE user_id = $1 AND completed_date = $2 AND completed = true",
+        [userId, today]
+      );
+      const moodResult = await pool.query(
+        "SELECT mood FROM mood_entries WHERE user_id = $1 ORDER BY created_at DESC LIMIT 1",
+        [userId]
+      );
+      const streakResult = await pool.query("SELECT * FROM user_streaks WHERE user_id = $1", [userId]);
+      const journalResult = await pool.query(
+        "SELECT COUNT(*) as count FROM journal_entries WHERE user_id = $1 AND created_at::date = $2",
+        [userId, today]
+      );
+
+      const goalsCompleted = parseInt(goalsResult.rows[0]?.completed || "0");
+      const totalGoals = 6;
+      const goalsScore = Math.round((goalsCompleted / totalGoals) * 30);
+
+      const moodScores: Record<string, number> = { great: 25, good: 20, okay: 15, low: 8, struggling: 5 };
+      const latestMood = moodResult.rows[0]?.mood || "";
+      const moodScore = moodScores[latestMood] || 0;
+
+      const streak = streakResult.rows[0]?.current_streak || 0;
+      const streakScore = Math.min(streak * 5, 25);
+
+      const journalCount = parseInt(journalResult.rows[0]?.count || "0");
+      const journalScore = Math.min(journalCount * 10, 20);
+
+      const totalScore = Math.min(goalsScore + moodScore + streakScore + journalScore, 100);
+
+      res.json({
+        totalScore,
+        breakdown: {
+          goals: { score: goalsScore, max: 30, completed: goalsCompleted, total: totalGoals },
+          mood: { score: moodScore, max: 25, current: latestMood },
+          streak: { score: streakScore, max: 25, days: streak },
+          journal: { score: journalScore, max: 20, entries: journalCount },
+        }
+      });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to calculate wellness score" });
     }
   });
 

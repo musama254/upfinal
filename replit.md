@@ -67,6 +67,9 @@ Preferred communication style: Simple, everyday language.
 - `GET/PUT/DELETE /api/dashboards/:id` - Individual dashboard management
 - `GET/POST /api/data-sources` - Data source management
 - `POST /api/data-sources/upload` - File upload for CSV/JSON data sources
+- `GET/POST /api/journal` - Guided journal entries (authenticated)
+- `GET/POST /api/wellness-goals` - Daily wellness goal tracking (authenticated)
+- `GET /api/wellness-score` - Computed wellness score from goals/mood/streak/journal (authenticated)
 - Multer middleware for handling multipart file uploads
 
 **Data Validation:**

@@ -124,4 +124,30 @@ export const userStreakSchema = z.object({
 
 export type UserStreak = z.infer<typeof userStreakSchema>;
 
+// Journal entry schema
+export const journalEntrySchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  prompt: z.string().min(1, "Prompt is required"),
+  content: z.string().min(1, "Content is required"),
+  createdAt: z.string().optional(),
+});
+
+export const insertJournalEntrySchema = journalEntrySchema.omit({ id: true, createdAt: true });
+export type JournalEntry = z.infer<typeof journalEntrySchema>;
+export type InsertJournalEntry = z.infer<typeof insertJournalEntrySchema>;
+
+// Wellness goal schema
+export const wellnessGoalSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  goalKey: z.string().min(1, "Goal key is required"),
+  completed: z.boolean().default(false),
+  completedDate: z.string().optional(),
+});
+
+export const insertWellnessGoalSchema = wellnessGoalSchema.omit({ id: true, completedDate: true });
+export type WellnessGoal = z.infer<typeof wellnessGoalSchema>;
+export type InsertWellnessGoal = z.infer<typeof insertWellnessGoalSchema>;
+
 export * from "./models/auth";

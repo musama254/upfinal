@@ -1,5 +1,6 @@
-import { type Dashboard, type InsertDashboard, type DataSource, type InsertDataSource } from "@shared/schema";
+import { type Dashboard, type InsertDashboard, type DataSource, type InsertDataSource, type JournalEntry, type InsertJournalEntry, type WellnessGoal, type InsertWellnessGoal } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { pool } from "./db";
 
 export interface IStorage {
   getDashboard(id: string): Promise<Dashboard | undefined>;
@@ -12,6 +13,12 @@ export interface IStorage {
   getAllDataSources(): Promise<DataSource[]>;
   createDataSource(dataSource: InsertDataSource): Promise<DataSource>;
   deleteDataSource(id: string): Promise<void>;
+
+  getJournalEntries(userId: string): Promise<JournalEntry[]>;
+  createJournalEntry(entry: InsertJournalEntry): Promise<JournalEntry>;
+
+  getWellnessGoals(userId: string, date: string): Promise<WellnessGoal[]>;
+  toggleWellnessGoal(userId: string, goalKey: string, completed: boolean, date: string): Promise<WellnessGoal | null>;
 }
 
 export class MemStorage implements IStorage {
@@ -65,6 +72,46 @@ export class MemStorage implements IStorage {
 
   async deleteDataSource(id: string): Promise<void> {
     this.dataSources.delete(id);
+  }
+
+  async getJournalEntries(userId: string): Promise<JournalEntry[]> {
+    const result = await pool.query(
+      "SELECT id, user_id as \"userId\", prompt, content, created_at as \"createdAt\" FROM journal_entries WHERE user_id = $1 ORDER BY created_at DESC LIMIT 20",
+      [userId]
+    );
+    return result.rows;
+  }
+
+  async createJournalEntry(entry: InsertJournalEntry): Promise<JournalEntry> {
+    const result = await pool.query(
+      "INSERT INTO journal_entries (user_id, prompt, content) VALUES ($1, $2, $3) RETURNING id, user_id as \"userId\", prompt, content, created_at as \"createdAt\"",
+      [entry.userId, entry.prompt, entry.content]
+    );
+    return result.rows[0];
+  }
+
+  async getWellnessGoals(userId: string, date: string): Promise<WellnessGoal[]> {
+    const result = await pool.query(
+      "SELECT id, user_id as \"userId\", goal_key as \"goalKey\", completed, completed_date as \"completedDate\" FROM wellness_goals WHERE user_id = $1 AND completed_date = $2",
+      [userId, date]
+    );
+    return result.rows;
+  }
+
+  async toggleWellnessGoal(userId: string, goalKey: string, completed: boolean, date: string): Promise<WellnessGoal | null> {
+    if (completed) {
+      const result = await pool.query(
+        "INSERT INTO wellness_goals (user_id, goal_key, completed, completed_date) VALUES ($1, $2, true, $3) ON CONFLICT (user_id, goal_key, completed_date) DO UPDATE SET completed = true RETURNING id, user_id as \"userId\", goal_key as \"goalKey\", completed, completed_date as \"completedDate\"",
+        [userId, goalKey, date]
+      );
+      return result.rows[0];
+    } else {
+      await pool.query(
+        "DELETE FROM wellness_goals WHERE user_id = $1 AND goal_key = $2 AND completed_date = $3",
+        [userId, goalKey, date]
+      );
+      return null;
+    }
   }
 }
 
