@@ -109,11 +109,20 @@ export function registerCustomAuthRoutes(app: Express) {
     try {
       const validatedData = loginSchema.parse(req.body);
 
-      // Find user by username
-      const [user] = await db
+      // Find user by username or email
+      const byUsername = await db
         .select()
         .from(users)
         .where(eq(users.username, validatedData.username));
+      
+      let user = byUsername[0];
+      if (!user) {
+        const byEmail = await db
+          .select()
+          .from(users)
+          .where(eq(users.email, validatedData.username));
+        user = byEmail[0];
+      }
 
       if (!user || !user.password) {
         return res.status(401).json({ error: "Invalid username or password" });
